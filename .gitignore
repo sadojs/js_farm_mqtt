@@ -52,3 +52,6 @@ Thumbs.db
 backend/secrets/
 *.p8
 fcm-service-account*.json
+
+# Graphify 지식 그래프 (로컬 전용)
+graphify-out/

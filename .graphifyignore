@@ -1,0 +1,20 @@
+# Graphify: 코드만 그래프로 (문서·이미지 분석은 Claude 토큰을 쓰므로 제외)
+docs/
+**/*.md
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.svg
+**/*.pdf
+logs/
+farmmqtt/
+zigbee2mqtt/
+mosquitto/
+mobile/android/
+mobile/ios/
+mobile/www/
+**/node_modules/
+**/dist/
+**/coverage/
+.bkit/
+.claude/
