@@ -62,7 +62,7 @@
             <span class="w-avatar">{{ w.name.charAt(0) }}</span>
             <span class="w-info">
               <span class="w-name">
-                {{ w.name }}
+                <span class="w-name-text">{{ w.name }}</span>
                 <span v-if="yearSeason(w)?.closed" class="badge muted">마감</span>
                 <span v-else-if="yearSeason(w)?.endDate" class="badge-terminated">귀국 {{ md(yearSeason(w)!.endDate) }}</span>
                 <span v-if="(yearSeason(w)?.unsettledCount ?? 0) > 0" class="badge warn">정산 {{ yearSeason(w)!.unsettledCount }}건 남음</span>
@@ -86,7 +86,7 @@
             >
               <span class="w-avatar past">{{ w.name.charAt(0) }}</span>
               <span class="w-info">
-                <span class="w-name">{{ w.name }}</span>
+                <span class="w-name"><span class="w-name-text">{{ w.name }}</span></span>
                 <span class="w-sub">마지막 근무 {{ w.lastSeasonYear ?? '—' }} 시즌</span>
               </span>
               <button
@@ -473,7 +473,10 @@ onMounted(async () => {
   font-weight: 700;
   flex-shrink: 0;
 }
-.w-info { display: flex; flex-direction: column; min-width: 0; }
+.w-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+/* 이름은 한 줄 — 길면 말줄임(표시 칩은 이름 옆·아래로 감김) */
+.w-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
+.w-name-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .w-name { font-weight: 600; color: var(--text-primary); }
 .w-sub { font-size: var(--font-size-caption); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .group-label { font-size: var(--font-size-caption); color: var(--text-muted); font-weight: 700; padding: 4px 6px 0; }
@@ -546,7 +549,8 @@ onMounted(async () => {
   .layout { grid-template-columns: minmax(0, 1fr); }
   /* 가로 스크롤 대신 줄바꿈 — "일꾼 등록" 버튼이 화면 밖으로 밀리지 않도록 */
   .worker-list { flex-direction: row; flex-wrap: wrap; }
-  .worker-item { flex: 1 1 160px; min-width: 0; }
+  /* 휴대폰은 한 줄에 일꾼 한 명 — 2열이면 외국인 이름이 글자마다 줄바꿈됨 */
+  .worker-item { flex: 1 1 100%; min-width: 0; }
   .group-label { font-size: var(--font-size-caption); color: var(--text-muted); font-weight: 700; padding: 4px 6px 0; }
 .group-empty { font-size: var(--font-size-caption); color: var(--text-muted); padding: 4px 6px 8px; }
 .group-sep { border: none; border-top: 1px solid var(--border-light); margin: 6px 0 2px; width: 100%; }

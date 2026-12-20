@@ -29,8 +29,8 @@
         <h3>활성 측정기가 없습니다</h3>
         <p v-if="standbySensors.length > 0">대기 목록에서 측정기를 활성화하세요.</p>
         <p v-else>장치를 등록하고 측정기를 활성화하세요.</p>
-        <router-link v-if="!authStore.isFarmUser" to="/gateways" class="empty-cta-link">게이트웨이 관리</router-link>
-        <p v-else>농장 관리자에게 측정기 등록을 요청해 주세요.</p>
+        <router-link v-if="authStore.isAdmin" to="/gateways" class="empty-cta-link">게이트웨이 관리</router-link>
+        <p v-else>측정기 등록은 플랫폼 관리자에게 요청해 주세요.</p>
       </div>
       <div v-else class="sensor-grid">
         <div v-for="s in activeSensors" :key="s.deviceId + s.sensorType" class="sensor-card">
