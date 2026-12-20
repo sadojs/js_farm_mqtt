@@ -33,6 +33,9 @@ npx tsx tests/e2e/run.ts             # admin
 npx tsx tests/e2e/farm-admin-test.ts # mtest
 npx tsx tests/e2e/farm-user-test.ts  # user1
 
+# 화면 일치·메뉴 권한·글자 넘침 (배포 전 필수, 약 4분, 로그인 3번)
+npx tsx tests/e2e/verify-consistency.ts
+
 # 라이브 트리거 (시간 룰)
 npx tsx tests/e2e/live-trigger.ts
 

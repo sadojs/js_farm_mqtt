@@ -368,7 +368,7 @@ function openStatus(id: string, name: string) { statusName.value = name; statusI
 .stale { color: var(--text-muted) !important; }
 
 /* 전체 */
-.all-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; margin-top: 14px; }
+.all-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(calc(260px * var(--content-scale, 1)), 100%), 1fr)); gap: 12px; margin-top: 14px; }
 .all-card {
   text-align: left; padding: 16px; border-radius: 16px; background: var(--bg-card); border: 2px solid var(--border-card);
   display: flex; flex-direction: column; gap: 8px; cursor: pointer; font: inherit; color: var(--text-primary);
@@ -377,7 +377,7 @@ function openStatus(id: string, name: string) { statusName.value = name; statusI
 .all-head { display: flex; align-items: center; gap: 8px; }
 .all-name { flex: 1; min-width: 0; font-size: calc(20px * var(--content-scale, 1)); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .all-issue { font-size: calc(13px * var(--content-scale, 1)); font-weight: 700; color: var(--danger); white-space: nowrap; }
-.all-env { display: flex; gap: 18px; font-size: calc(32px * var(--content-scale, 1)); font-weight: 800; font-variant-numeric: tabular-nums; }
+.all-env { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: calc(32px * var(--content-scale, 1)); font-weight: 800; font-variant-numeric: tabular-nums; }
 .all-none { margin: 6px 0; font-size: calc(15px * var(--content-scale, 1)); color: var(--text-muted); }
 .all-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: calc(14px * var(--content-scale, 1)); }
 
@@ -386,12 +386,12 @@ function openStatus(id: string, name: string) { statusName.value = name; statusI
 .zone-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .zone-head h1 { margin: 0; font-size: calc(30px * var(--content-scale, 1)); }
 .zone-age { font-size: calc(15px * var(--content-scale, 1)); color: var(--text-secondary); }
-.env-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; }
-.env-big { padding: 16px 20px; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--border-card); display: flex; flex-direction: column; gap: 4px; }
-.env-big b { font-size: calc(56px * var(--content-scale, 1)); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.env-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(calc(210px * var(--content-scale, 1)), 100%), 1fr)); gap: 12px; }
+.env-big { min-width: 0; padding: 16px 20px; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--border-card); display: flex; flex-direction: column; gap: 4px; }
+.env-big b { font-size: calc(56px * var(--content-scale, 1)); line-height: 1.1; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .env-big.small b { font-size: calc(40px * var(--content-scale, 1)); }
 .env-cap { font-size: calc(15px * var(--content-scale, 1)); font-weight: 700; color: var(--text-secondary); }
-.tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 10px; }
+.tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(calc(220px * var(--content-scale, 1)), 100%), 1fr)); gap: 10px; }
 .tile {
   text-align: left; padding: 14px 16px; border-radius: 14px; background: var(--bg-card); border: 2px solid var(--border-card);
   display: flex; flex-direction: column; gap: 4px; cursor: pointer; font: inherit; color: var(--text-primary); min-width: 0;
@@ -400,8 +400,8 @@ function openStatus(id: string, name: string) { statusName.value = name; statusI
 .tile.off { border-color: var(--danger); }
 .tile.off .tile-state { color: var(--danger); }
 .tile-name { font-size: calc(15px * var(--content-scale, 1)); color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tile-state { font-size: calc(22px * var(--content-scale, 1)); }
-.info-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; }
+.tile-state { font-size: calc(22px * var(--content-scale, 1)); overflow-wrap: anywhere; }
+.info-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(calc(300px * var(--content-scale, 1)), 100%), 1fr)); gap: 12px; }
 .info-box { padding: 14px 16px; border-radius: 14px; background: var(--bg-card); border: 1px solid var(--border-card); display: flex; flex-direction: column; gap: 8px; }
 .info-box ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: calc(16px * var(--content-scale, 1)); }
 .info-box li.done { color: var(--text-muted); }
