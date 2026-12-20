@@ -40,7 +40,7 @@
         <div class="zo-box">
           <span class="zo-cap">환경 경보</span>
           <p v-if="!alerts" class="zo-muted">불러오는 중…</p>
-          <p v-else-if="!alerts.saved" class="zo-muted">아직 설정하지 않았습니다. 구역 관리 → 구역 환경 설정에서 켤 수 있습니다.</p>
+          <p v-else-if="!alerts.saved" class="zo-muted">꺼져 있음 — 구역 관리 → 구역 환경 설정에서 [환경 경보 켜기]</p>
           <ul v-else class="zo-ul">
             <li v-for="i in alerts.items" :key="i.key" :class="{ off: !i.enabled }">
               {{ i.label }} {{ i.threshold }}{{ i.unit }} {{ i.dir === 'low' ? '이하' : '이상' }} · {{ i.minutes }}분

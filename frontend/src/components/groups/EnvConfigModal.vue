@@ -117,8 +117,14 @@
           <template v-if="alertForm">
             <div class="env-section-label" style="margin-top: 16px;">
               환경 경보
-              <span class="env-unit">· {{ alertForm.saved ? '사용 중' : '아직 저장 전 — 저장하면 감시를 시작합니다' }}</span>
+              <span class="env-unit">· {{ alertForm.saved ? '사용 중' : alertTouched ? '저장하면 감시를 시작합니다' : '꺼짐' }}</span>
             </div>
+            <!-- 저장 전에는 기본값을 "설정된 것처럼" 보여 주지 않는다 — 켜기를 눌러야 항목이 보이고 저장된다 -->
+            <div v-if="!alertForm.saved && !alertTouched" class="alert-off-box">
+              <span>이 구역은 환경 경보가 꺼져 있습니다. 켜면 내부 온도·습도가 오래 높을 때 알려 줍니다.</span>
+              <button type="button" class="btn-alert-on" @click="alertTouched = true">환경 경보 켜기</button>
+            </div>
+            <template v-else>
             <p class="device-hint">순간적으로 튀는 값은 무시하고, 지속 시간을 넘길 때만 한 번 알립니다. 정상으로 돌아오면 한 번 더 알립니다.</p>
             <div v-for="item in alertForm.items" :key="item.key" class="alert-row" :class="{ off: !item.enabled }">
               <label class="alert-toggle">
@@ -143,6 +149,7 @@
             <p v-if="!hasInternalTemp" class="device-hint" style="margin-top: 8px;">
               내부 온도·습도 경보는 위 "내부 환경"에서 센서를 지정해야 동작합니다. 토양 수분은 이 구역 센서의 평균값을 씁니다.
             </p>
+            </template>
           </template>
         </template>
       </div>
@@ -320,6 +327,16 @@ function getSelectedValue(roleKey: string): string {
 </script>
 
 <style scoped>
+.alert-off-box {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: 10px; background: var(--bg-hover);
+  font-size: calc(14px * var(--content-scale, 1)); color: var(--text-secondary); line-height: 1.5;
+}
+.alert-off-box span { flex: 1 1 220px; }
+.btn-alert-on {
+  min-height: 44px; padding: 8px 16px; border-radius: 10px; border: none;
+  background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
 .modal-overlay {
   position: fixed; top: 0; left: 0; right: 0; bottom: 0;
   background: var(--overlay);
