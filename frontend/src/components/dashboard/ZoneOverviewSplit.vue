@@ -68,9 +68,8 @@
 <script setup lang="ts">
 import { computed, ref, watch, onMounted } from 'vue'
 import { useGroupStore } from '../../stores/group.store'
-import { useDeviceStore } from '../../stores/device.store'
 import { useNotificationStore } from '../../stores/notification.store'
-import { useAutomationStore } from '../../stores/automation.store'
+import { useZoneStatus } from '../../composables/useZoneStatus'
 import { envConfigApi, envAlertsApi, type ResolvedValue, type EnvAlertSettings } from '../../api/env-config.api'
 import ControlStatusModal from '../devices/ControlStatusModal.vue'
 import { ageLabel, isStale } from '../../utils/dataAge'
@@ -83,9 +82,7 @@ const ENV_KEYS = [
 /** 넓은 화면(1200px 이상) 대시보드 — 구역 목록 | 선택한 구역 현황 (검토 §7-10 ⑤) */
 
 const groupStore = useGroupStore()
-const deviceStore = useDeviceStore()
 const notificationStore = useNotificationStore()
-const automationStore = useAutomationStore()
 
 const zones = computed(() => groupStore.iotGroups)
 const selectedId = ref<string | null>(null)
@@ -112,50 +109,12 @@ watch(selectedId, async (id) => {
   alerts.value = a
 }, { immediate: true })
 
-const live = (id: string) => deviceStore.devices.find(d => d.id === id)
 
-const isOnline = (d: any) => (live(d.id) ?? d).online !== false
-
-const openers = computed(() => {
-  const devs = zone.value?.devices ?? []
-  const seen = new Set<string>()
-  const out: { id: string; name: string; state: string; offline: boolean }[] = []
-  for (const d of devs) {
-    if (d.equipmentType !== 'opener_open' || seen.has(d.id)) continue
-    seen.add(d.id)
-    const close = devs.find(x => x.id === d.pairedDeviceId)
-    const offline = !isOnline(d) && (!close || !isOnline(close))
-    const o = isOnline(d) && (live(d.id)?.switchState ?? d.switchState)
-    const c = close ? isOnline(close) && (live(close.id)?.switchState ?? close.switchState) : false
-    out.push({
-      id: d.id,
-      name: (d as any).openerGroupName || d.name,
-      offline,
-      state: offline ? '연결 끊김' : o ? '열림 동작 중' : c ? '닫힘 동작 중' : '멈춤',
-    })
-  }
-  return out
-})
-
-// 관수 중 = 실제 관수가 진행 중이거나 구역 밸브(zone_*)가 열려 있을 때만.
-// (원격제어·B접점 채널은 평소에도 켜져 있을 수 있어 "관수 중"의 근거가 아니다. 연결이 끊기면 상태를 알 수 없음)
-function irrigationRunning(d: any): boolean {
-  if (automationStore.getDeviceIrrigationStatus(d.id)?.isRunning) return true
-  const l: any = live(d.id) ?? d
-  const mapping = deviceStore.getEffectiveMapping(l) as Record<string, string>
-  return Object.entries(mapping).some(([key, code]) => key.startsWith('zone_') && l.switchStates?.[code] === true)
-}
-
-const others = computed(() => (zone.value?.devices ?? [])
-  .filter(d => d.equipmentType === 'fan' || d.equipmentType === 'irrigation')
-  .map(d => {
-    const l: any = live(d.id) ?? d
-    if (!isOnline(d)) return { id: d.id, name: d.name, state: '연결 끊김', offline: true }
-    if (d.equipmentType === 'irrigation') {
-      return { id: d.id, name: d.name, state: irrigationRunning(d) ? '관수 중' : '관수 대기', offline: false }
-    }
-    return { id: d.id, name: d.name, state: l.switchState ? '가동 중' : '정지', offline: false }
-  }))
+// 판정 기준은 상황판과 공유 (composables/useZoneStatus)
+const { tilesOf } = useZoneStatus()
+const tiles = computed(() => tilesOf(zone.value?.devices ?? []))
+const openers = computed(() => tiles.value.filter(t => t.kind === 'opener'))
+const others = computed(() => tiles.value.filter(t => t.kind !== 'opener'))
 
 const recent = computed(() => {
   const name = zone.value?.name
