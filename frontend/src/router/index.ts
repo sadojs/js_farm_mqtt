@@ -42,6 +42,13 @@ const router = createRouter({
       meta: { title: '우리 농장', requiresAuth: true }
     },
     {
+      // 상황판 — 구역마다 한 화면씩 자동 넘김(보기 전용). 농장 관리자용
+      path: '/board',
+      name: 'board',
+      component: () => import('../views/Board.vue'),
+      meta: { title: '상황판', requiresAuth: true, denyFarmUser: true }
+    },
+    {
       path: '/sensors',
       name: 'sensors',
       component: () => import('../views/Sensors.vue'),

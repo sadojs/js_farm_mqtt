@@ -2319,9 +2319,9 @@ onBeforeUnmount(() => {
   display: grid;
   /* minmax(0, ...) 필수 — 1fr 만 쓰면 자식의 min-content 가 viewport 를 넘쳐
      그리드가 부모를 밀어내 모바일 가로 잘림 발생 */
-  /* 카드 최소 폭을 글자 크기에 맞춤 — 보통이면 넓은 화면에서 한 줄 4개, 크게·아주 크게는 3개 */
-  /* 최대 4열: 칸 폭은 (전체-간격3개)/4 보다 작아지지 않는다 */
-  grid-template-columns: repeat(auto-fill, minmax(max(min(calc(215px * var(--content-scale, 1)), 100%), calc((100% - 30px) / 4)), 1fr));
+  /* 카드 최소 폭을 글자 크기에 맞춤 — 크게·아주 크게일수록 칸이 넓어진다 */
+  /* 화면이 넓을수록 칸이 늘어난다(이름이 길면 …) */
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(215px * var(--content-scale, 1)), 100%), 1fr));
   gap: 10px;
 }
 
