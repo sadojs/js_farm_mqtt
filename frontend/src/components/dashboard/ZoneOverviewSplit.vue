@@ -41,12 +41,12 @@
           <span class="zo-cap">환경 경보</span>
           <p v-if="!alerts" class="zo-muted">불러오는 중…</p>
           <p v-else-if="!alerts.saved" class="zo-muted">꺼져 있음 — 구역 관리 → 구역 환경 설정에서 [환경 경보 켜기]</p>
-          <ul v-else class="zo-ul">
-            <li v-for="i in alerts.items" :key="i.key" :class="{ off: !i.enabled }">
-              {{ i.label }} {{ i.threshold }}{{ i.unit }} {{ i.dir === 'low' ? '이하' : '이상' }} · {{ i.minutes }}분
-              <span>{{ i.enabled ? '켜짐' : '꺼짐' }}</span>
-            </li>
-          </ul>
+          <p v-else-if="!alerts.items.some(i => i.enabled)" class="zo-muted">모든 항목 꺼짐</p>
+          <div v-else class="zo-chips">
+            <span v-for="i in alerts.items.filter(x => x.enabled)" :key="i.key" class="zo-chip">
+              {{ i.label }} {{ i.threshold }}{{ i.unit }}{{ i.dir === 'low' ? '↓' : '↑' }} {{ i.minutes }}분
+            </span>
+          </div>
         </div>
         <div class="zo-box">
           <span class="zo-cap">최근 알림</span>
@@ -202,7 +202,12 @@ function openStatus(id: string, name: string) {
 .zo-tile.clickable { cursor: pointer; border: 1px solid transparent; }
 .zo-tile.clickable:hover, .zo-tile.clickable:focus-visible { border-color: var(--accent); outline: none; }
 .zo-tile.stale b { color: var(--text-muted); }
-.zo-tile.stale .zo-tile b.zo-off { color: var(--danger); }
+.zo-tile.stale .zo-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.zo-chip {
+  padding: 3px 9px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border-light);
+  font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary); white-space: nowrap;
+}
+.zo-tile b.zo-off { color: var(--danger); }
 .zo-hint { color: var(--warning-text, #92400e); font-weight: 600; }
 .zo-hint { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); }
 .zo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

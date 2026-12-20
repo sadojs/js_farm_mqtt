@@ -841,6 +841,10 @@ body {
   #app.content-size-xl .device-sub-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
+/* 사이드바·휴대폰 메뉴도 글자 크기 설정을 따른다 (크게 1.1배 / 아주 크게 1.2배) */
+#app.content-size-lg :is(.sidebar, .drawer) { --content-scale: 1.1; font-size: 1.1em; }
+#app.content-size-xl :is(.sidebar, .drawer) { --content-scale: 1.2; font-size: 1.2em; }
+
 /* 아주 크게(xl): 본문 1.4배 */
 #app.content-size-xl .main-content {
   --content-scale: 1.4;

@@ -2100,7 +2100,7 @@ onBeforeUnmount(() => {
 }
 
 .group-title h3 {
-  font-size: calc(15px * var(--content-scale, 1));  /* 농가 배지와 어울리게 축소 */
+  font-size: calc(17px * var(--content-scale, 1));  /* 구역 이름 — 아이콘 버튼과 같은 줄에서 눈에 띄게 */
   font-weight: 600;
   color: var(--text-primary);
   display: inline;
@@ -2202,8 +2202,9 @@ onBeforeUnmount(() => {
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  font-size: calc(14px * var(--content-scale, 1));
-  color: var(--text-link);
+  /* ⚙·✎·▼ 같은 기호는 글자 크기라 작게 보였다 → 아이콘용으로 키움 */
+  font-size: calc(19px * var(--content-scale, 1));
+  color: var(--text-secondary);
   transition: background 0.2s;
 }
 .btn-icon:hover { background: var(--border-light); }
@@ -2461,8 +2462,9 @@ onBeforeUnmount(() => {
 
 /* 수동 우회 배지 — 자동제어 룰 의도와 다르게 수동 조작된 상태 표시 */
 .unconfirmed-badge {
-  display: inline-flex; align-items: center; gap: 3px;
-  order: 98; max-width: 100%;
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  /* 이름을 줄이지 않도록 항상 자기 줄로 */
+  order: 98; flex-basis: 100%; max-width: 100%; word-break: keep-all;
   font-size: calc(13px * var(--content-scale, 1)); font-weight: 700;
   min-height: 32px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--danger);
   background: var(--danger-bg); color: var(--danger);
@@ -2966,7 +2968,7 @@ input:checked + .toggle-slider-sm:before { transform: translateX(16px); }
   .sub-card-control { min-height: 44px; }
   /* 응답 없음 표시는 좁은 카드에서 줄바꿈 허용 */
   /* 응답 없음 표시는 휴대폰에서 자기 줄로(이름을 줄이지 않게), 넓게 눌리도록 */
-  .unconfirmed-badge { flex-basis: 100%; justify-content: center; white-space: normal; word-break: keep-all; }
+  .unconfirmed-badge { white-space: normal; }
   /* 자동제어룰 행은 1열 유지 + 상하 여백만 컴팩트 */
   .rule-row.d2 { padding: 10px 12px; min-height: 40px; }
 }
