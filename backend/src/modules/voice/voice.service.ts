@@ -43,8 +43,94 @@ export class VoiceService {
     private midForecast: MidForecastService,
   ) {}
 
+  // ── 실행 전 확인 (검토 2026-12 3순위) ──
+  // 잘못 알아들은 말 한 마디로 여러 장치·규칙·방재가 바뀌지 않도록, 영향이 큰 명령은 먼저 묻고
+  // "네"(또는 화면의 [실행])를 받은 뒤에만 실행한다. 장치 하나 켜고 끄기는 지금처럼 바로 실행(수동 최우선).
+  static readonly CONFIRM_ACTIONS = new Set([
+    'bulk_control', 'create_rule', 'update_rule', 'automation_toggle', 'protection_start', 'protection_stop',
+  ]);
+  static readonly CONFIRM_TTL_MS = 2 * 60_000;
+  private readonly pending = new Map<string, { id: string; parsed: any; effectiveUserId: string; role?: string; expiresAt: number }>();
+
+  static isYes(text: string) { return /^(네|예|응|어|그래|좋아|확인|실행|맞아|해|해줘|진행)[요\s.!]*$/.test(text.trim()); }
+  static isNo(text: string) { return /^(아니|아뇨|아니요|취소|그만|하지\s?마|됐어)[요\s.!]*$/.test(text.trim()); }
+
+  /** 실행할 내용이 다 갖춰진 영향 큰 명령인지 (빠진 정보를 되묻는 응답은 확인 대상 아님) */
+  static needsConfirm(parsed: any, role?: string): boolean {
+    if (!parsed || !VoiceService.CONFIRM_ACTIONS.has(parsed.action)) return false;
+    switch (parsed.action) {
+      case 'bulk_control': return Array.isArray(parsed.deviceIds) && parsed.deviceIds.length > 0;
+      case 'create_rule': return !!(parsed.name && parsed.startTime);
+      case 'update_rule': return !!parsed.ruleId;
+      case 'automation_toggle': return !!parsed.ruleId;
+      case 'protection_start': return role !== 'farm_user' && !!parsed.groupId && !!Number(parsed.durationMinutes);
+      case 'protection_stop': return role !== 'farm_user' && !!parsed.groupId;
+      default: return false;
+    }
+  }
+
+  private async describe(effectiveUserId: string, parsed: any): Promise<string> {
+    try {
+      switch (parsed.action) {
+        case 'bulk_control': {
+          const devices = await this.devicesService.findAllByUser(effectiveUserId);
+          const names = (parsed.deviceIds as string[]).map((id) => devices.find((d) => d.id === id)?.name).filter(Boolean);
+          const verb = parsed.command === 'open' ? '열기' : parsed.command === 'close' ? '닫기' : parsed.command === 'on' ? '켜기' : '끄기';
+          const list = names.length > 3 ? `${names.slice(0, 3).join(', ')} 외 ${names.length - 3}개` : names.join(', ');
+          return `${names.length}개 장치(${list}) ${verb}`;
+        }
+        case 'create_rule':
+          return `"${parsed.name}" 규칙 새로 만들기 (${parsed.startTime} 시작)`;
+        case 'update_rule':
+        case 'automation_toggle': {
+          const rule = (await this.automationService.findAll(effectiveUserId)).find((r) => r.id === parsed.ruleId);
+          const name = rule?.name ? `"${rule.name}"` : '규칙';
+          if (parsed.action === 'update_rule') return `${name} 규칙 수정`;
+          return `${name} 규칙 ${rule?.enabled ? '끄기' : '켜기'}`;
+        }
+        case 'protection_start':
+          return `${await this.houseName(effectiveUserId, parsed.groupId)} ${this.fmtMinutes(Math.round(Number(parsed.durationMinutes)))} 방재 시작(개폐기 닫기·유동팬 정지)`;
+        case 'protection_stop':
+          return `${await this.houseName(effectiveUserId, parsed.groupId)} 방재 해제`;
+      }
+    } catch { /* 설명 실패는 일반 문구로 */ }
+    return '요청하신 작업';
+  }
+
+  private async askConfirm(user: AuthUser, effectiveUserId: string, parsed: any): Promise<VoiceResponse> {
+    const id = Math.random().toString(36).slice(2, 10);
+    this.pending.set(user.id, { id, parsed, effectiveUserId, role: user?.role, expiresAt: Date.now() + VoiceService.CONFIRM_TTL_MS });
+    const what = await this.describe(effectiveUserId, parsed);
+    return {
+      success: true,
+      speech: `${what}, 할까요? "네"라고 말하거나 실행 버튼을 눌러 주세요.`,
+      action: 'confirm',
+      data: { confirmId: id, pendingAction: parsed.action },
+    };
+  }
+
+  /** 화면의 [실행]/[취소] 또는 "네"/"아니요" */
+  async confirm(user: AuthUser, confirmId: string | null, accept: boolean): Promise<VoiceResponse> {
+    const p = this.pending.get(user.id);
+    if (!p || p.expiresAt < Date.now() || (confirmId && p.id !== confirmId)) {
+      this.pending.delete(user.id);
+      return { success: false, speech: '확인할 명령이 없거나 시간이 지났어요. 다시 말씀해 주세요.', action: 'confirm_expired' };
+    }
+    this.pending.delete(user.id);
+    if (!accept) return { success: true, speech: '취소했어요.', action: 'confirm_cancelled' };
+    this.logger.log(`음성 확인 후 실행: ${p.parsed.action} (user ${user.id})`);
+    return this.executeAction(p.effectiveUserId, p.parsed, p.role);
+  }
+
   async execute(user: AuthUser, text: string): Promise<VoiceResponse> {
     const effectiveUserId = this.usersService.getEffectiveUserId(user);
+
+    // 기다리던 확인에 대한 대답이면 AI 를 거치지 않고 바로 처리
+    if (this.pending.has(user.id)) {
+      if (VoiceService.isYes(text)) return this.confirm(user, null, true);
+      if (VoiceService.isNo(text)) return this.confirm(user, null, false);
+      this.pending.delete(user.id); // 다른 말을 하면 이전 확인은 버린다
+    }
 
     try {
       // 1. 사용자 농장의 모든 데이터를 수집
@@ -62,7 +148,12 @@ export class VoiceService {
         parsed = await this.askClaude(prompt);
       }
 
-      // 3. 실행이 필요한 액션만 처리
+      // 3. 영향이 큰 명령은 먼저 확인을 받는다
+      if (VoiceService.needsConfirm(parsed, user?.role)) {
+        return this.askConfirm(user, effectiveUserId, parsed);
+      }
+
+      // 4. 실행이 필요한 액션만 처리
       const result = await this.executeAction(effectiveUserId, parsed, user?.role);
 
       // 4. 장치 제어 성공 시 별칭 학습

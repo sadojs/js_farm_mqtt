@@ -125,4 +125,7 @@ export const envAlertsApi = {
   get: (groupId: string) => apiClient.get<EnvAlertSettings>(`/env-alerts/groups/${groupId}`),
   save: (groupId: string, body: { items: EnvAlertItem[]; channel: 'push' | 'center' }) =>
     apiClient.put<EnvAlertSettings>(`/env-alerts/groups/${groupId}`, body),
+  /** 경보 확인 — 정상으로 돌아올 때까지 다시 알리지 않음 */
+  ack: (groupId: string, key?: string) =>
+    apiClient.post<{ ok: boolean; acked: number }>(`/env-alerts/groups/${groupId}/ack`, { key }),
 }

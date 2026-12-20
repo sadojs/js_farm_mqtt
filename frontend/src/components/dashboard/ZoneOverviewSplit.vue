@@ -17,13 +17,10 @@
       </div>
 
       <div class="zo-big">
-        <div class="zo-tile">
-          <span class="zo-cap">내부 온도</span>
-          <b>{{ fmt(env.internal_temp?.value, '℃') }}</b>
-        </div>
-        <div class="zo-tile">
-          <span class="zo-cap">내부 습도</span>
-          <b>{{ fmt(env.internal_humidity?.value, '%') }}</b>
+        <div v-for="k in ENV_KEYS" :key="k.key" class="zo-tile" :class="{ stale: env[k.key]?.value != null && isStale(env[k.key]?.updatedAt) }">
+          <span class="zo-cap">{{ k.label }}</span>
+          <b>{{ fmt(env[k.key]?.value, k.unit) }}</b>
+          <span v-if="env[k.key]?.value != null" class="zo-hint">{{ isStale(env[k.key]?.updatedAt) ? '⚠ ' : '' }}{{ ageLabel(env[k.key]?.updatedAt) }}</span>
         </div>
         <div v-for="op in openers" :key="op.id" class="zo-tile clickable" role="button" tabindex="0"
           @click="openStatus(op.id, op.name)" @keydown.enter="openStatus(op.id, op.name)">
@@ -75,6 +72,12 @@ import { useDeviceStore } from '../../stores/device.store'
 import { useNotificationStore } from '../../stores/notification.store'
 import { envConfigApi, envAlertsApi, type ResolvedValue, type EnvAlertSettings } from '../../api/env-config.api'
 import ControlStatusModal from '../devices/ControlStatusModal.vue'
+import { ageLabel, isStale } from '../../utils/dataAge'
+
+const ENV_KEYS = [
+  { key: 'internal_temp', label: '내부 온도', unit: '℃' },
+  { key: 'internal_humidity', label: '내부 습도', unit: '%' },
+] as const
 
 /** 넓은 화면(1200px 이상) 대시보드 — 구역 목록 | 선택한 구역 현황 (검토 §7-10 ⑤) */
 
@@ -182,6 +185,8 @@ function openStatus(id: string, name: string) {
 .zo-tile b { font-size: calc(17px * var(--content-scale, 1)); color: var(--text-primary); }
 .zo-tile.clickable { cursor: pointer; border: 1px solid transparent; }
 .zo-tile.clickable:hover, .zo-tile.clickable:focus-visible { border-color: var(--accent); outline: none; }
+.zo-tile.stale b { color: var(--text-muted); }
+.zo-tile.stale .zo-hint { color: var(--warning-text, #92400e); font-weight: 600; }
 .zo-hint { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-muted); }
 .zo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .zo-box { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--bg-hover); min-width: 0; }

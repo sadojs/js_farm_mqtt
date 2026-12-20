@@ -33,7 +33,17 @@ export const META: Record<EnvAlertKey, Meta> = {
   soil_low: { label: '토양 수분', icon: '🌱', unit: '%', dir: 'low', margin: 2, badWord: '낮음', advice: '관수 상태를 확인해 주세요.', min: 0, max: 100 },
 };
 
-interface Track { since: number | null; alertedAt: number | null }
+interface Track {
+  since: number | null;
+  alertedAt: number | null;
+  /** 다시 알림 — 확인(ack)이 없으면 15·30·60분 간격으로 최대 3번 */
+  lastSentAt?: number | null;
+  reminders?: number;
+  ackedAt?: number | null;
+}
+
+/** 직전 알림으로부터 다음 다시 알림까지(분). 길이 = 최대 다시 알림 횟수 */
+export const REMIND_AFTER_MIN = [15, 30, 60];
 
 const fmt = (v: number) => (Math.round(v * 10) / 10).toString();
 
@@ -157,10 +167,23 @@ export class EnvAlertsService {
         t.since ??= now;
         if (!t.alertedAt && now - t.since >= item.minutes * 60_000) {
           t.alertedAt = now;
+          t.lastSentAt = now;
+          t.reminders = 0;
+          t.ackedAt = null;
           const mins = Math.round((now - t.since) / 60_000);
           await this.send(row, 'warning',
             `${m.icon} ${await nameOf()} ${m.label} ${m.badWord}`,
             `${fmt(v)}${m.unit}가 ${mins}분째 이어지고 있습니다. (기준 ${fmt(item.threshold)}${m.unit}) ${m.advice}`,
+            item.key);
+        } else if (t.alertedAt && !t.ackedAt && (t.reminders ?? 0) < REMIND_AFTER_MIN.length
+          && now - (t.lastSentAt ?? t.alertedAt) >= REMIND_AFTER_MIN[t.reminders ?? 0] * 60_000) {
+          // 아무도 확인하지 않았고 아직 나쁘다 — 다시 알린다(새벽에 놓친 경보 대비)
+          t.reminders = (t.reminders ?? 0) + 1;
+          t.lastSentAt = now;
+          const mins = Math.round((now - t.since) / 60_000);
+          await this.send(row, 'warning',
+            `🔁 ${await nameOf()} ${m.label} ${m.badWord} — 다시 알림 ${t.reminders}/${REMIND_AFTER_MIN.length}`,
+            `${fmt(v)}${m.unit}가 ${mins}분째 이어지고 있습니다. (기준 ${fmt(item.threshold)}${m.unit}) ${m.advice} 확인했으면 알림의 [확인했어요]를 눌러 주세요.`,
             item.key);
         }
       } else if (recovered) {
@@ -173,15 +196,31 @@ export class EnvAlertsService {
         }
         t.since = null;
         t.alertedAt = null;
+        t.lastSentAt = null;
+        t.reminders = 0;
+        t.ackedAt = null;
       }
       // 기준과 복귀 여유 사이: 지금 상태를 유지
       this.tracks.set(id, t);
     }
   }
 
+  /** 사용자가 경보를 확인했다 — 정상으로 돌아올 때까지 다시 알리지 않는다 (key 없으면 그 구역 전부) */
+  async ack(userId: string | null, groupId: string, key?: string) {
+    await this.ownGroup(userId, groupId);
+    const keys = key && key in META ? [key] : Object.keys(META);
+    let acked = 0;
+    for (const k of keys) {
+      const t = this.tracks.get(`${groupId}:${k}`);
+      if (t?.alertedAt && !t.ackedAt) { t.ackedAt = Date.now(); acked++; }
+    }
+    return { ok: true, acked };
+  }
+
   private async send(row: EnvAlertSetting, type: 'warning' | 'info', title: string, message: string, key: string) {
     this.logger.log(`[env-alert] ${title} — ${message}`);
-    try { this.eventsGateway.sendNotification(row.userId, { type, title, message }); } catch { /* 무시 */ }
+    const ack = type === 'warning' ? { kind: 'env_alert', groupId: row.groupId, key } : undefined;
+    try { this.eventsGateway.sendNotification(row.userId, { type, title, message, ...(ack ? { ack } : {}) }); } catch { /* 무시 */ }
     if (row.channel !== 'push') return;
     try {
       await this.notifications.sendToFarm(row.userId, { title, body: message, data: { type: 'env_alert', key, groupId: row.groupId } });

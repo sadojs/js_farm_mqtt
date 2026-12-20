@@ -77,6 +77,10 @@ export async function initNativePush(): Promise<void> {
     await PushNotifications.addListener('pushNotificationActionPerformed', (action) => {
       const data = action.notification?.data ?? {}
       console.log('[push] 알림 탭:', JSON.stringify(data))
+      // 환경 경보 알림을 눌렀다 = 확인했다 → 다시 알림 중지
+      if (data.type === 'env_alert' && data.groupId) {
+        apiClient.post(`/env-alerts/groups/${data.groupId}/ack`, { key: data.key }).catch(() => undefined)
+      }
       const target = routeForPush(data)
       try {
         // 콜드 스타트 시 라우터 초기화 직후 이동이 유실되지 않도록 다음 틱에 push

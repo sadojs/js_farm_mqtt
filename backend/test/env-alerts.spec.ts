@@ -82,6 +82,46 @@ describe('환경 경보', () => {
     expect(sent).toHaveLength(0);
   });
 
+  it('아무도 확인하지 않으면 15·30·60분 간격으로 최대 3번 다시 알린다', async () => {
+    await svc.save(USERS.f1.id, GROUP, { items: [{ key: 'temp_high', enabled: true, threshold: 35, minutes: 5 }] });
+    await setTemp(38);
+    const t0 = Date.now();
+    await svc.tick(t0);
+    await svc.tick(t0 + 5 * 60_000);            // 첫 알림
+    expect(sent).toHaveLength(1);
+    expect(sent[0].ack).toEqual({ kind: 'env_alert', groupId: GROUP, key: 'temp_high' });
+    await svc.tick(t0 + 19 * 60_000);           // 14분 뒤 — 아직
+    expect(sent).toHaveLength(1);
+    await svc.tick(t0 + 20 * 60_000);           // 15분 뒤 — 다시 알림 1
+    expect(sent[1].title).toContain('다시 알림 1/3');
+    await svc.tick(t0 + 50 * 60_000);           // +30분 — 2
+    await svc.tick(t0 + 110 * 60_000);          // +60분 — 3
+    await svc.tick(t0 + 300 * 60_000);          // 더는 없음
+    expect(sent.map((n) => n.title).filter((x) => x.includes('다시 알림'))).toHaveLength(3);
+  });
+
+  it('[확인했어요]를 누르면 다시 알리지 않고, 정상 복귀 뒤 새 경보부터는 다시 센다', async () => {
+    await svc.save(USERS.f1.id, GROUP, { items: [{ key: 'temp_high', enabled: true, threshold: 35, minutes: 5 }] });
+    await setTemp(38);
+    const t0 = Date.now();
+    await svc.tick(t0);
+    await svc.tick(t0 + 5 * 60_000);
+    expect((await svc.ack(USERS.f1.id, GROUP, 'temp_high')).acked).toBe(1);
+    await svc.tick(t0 + 60 * 60_000);
+    expect(sent).toHaveLength(1);
+    await setTemp(30);
+    await svc.tick(t0 + 61 * 60_000);           // 정상 복귀 알림
+    await setTemp(39);
+    await svc.tick(t0 + 62 * 60_000);
+    await svc.tick(t0 + 67 * 60_000);           // 새 경보
+    await svc.tick(t0 + 82 * 60_000);           // 새 경보의 다시 알림 1
+    expect(sent.map((n) => n.title)).toEqual([
+      expect.stringContaining('높음'), expect.stringContaining('정상 복귀'),
+      expect.stringContaining('높음'), expect.stringContaining('다시 알림 1/3'),
+    ]);
+    await expect(svc.ack(USERS.f2.id, GROUP)).rejects.toThrow();
+  });
+
   it('잘못된 값은 거부하고, 다른 농장 구역은 볼 수 없다', async () => {
     await expect(svc.save(USERS.f1.id, GROUP, { items: [{ key: 'temp_high', minutes: 0 }] })).rejects.toThrow('지속 시간');
     await expect(svc.get(USERS.f2.id, GROUP)).rejects.toThrow();

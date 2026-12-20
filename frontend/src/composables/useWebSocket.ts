@@ -284,7 +284,7 @@ export function useWebSocket() {
     // 일반 알림
     socket.on('notification:new', (data) => {
       const notificationStore = useNotificationStore()
-      notificationStore.add(data.type || 'info', data.title, data.message)
+      notificationStore.add(data.type || 'info', data.title, data.message, undefined, data.ack)
     })
   }
 

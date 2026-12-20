@@ -45,6 +45,22 @@ class RuleEvaluator {
     };
   }
 
+  /**
+   * Zigbee 관수·액비 채널의 실제 켜짐/꺼짐을 z2m 상태 보고에서 읽어 기록한다.
+   * (GPIO 는 gpio/status 로 기록됨 — Zigbee 는 빠져 있어 서버가 끊겼을 때 최대 가동 안전망이 못 끄던 문제)
+   */
+  ingestZigbeeState(deviceName, data) {
+    const cm = this.store.channelMapping();
+    if (!cm || !data || typeof data !== 'object') return;
+    for (const cat of ['irrigation', 'fertilizer']) {
+      for (const e of cm[cat] || []) {
+        if (e.type !== 'zigbee' || e.friendlyName !== deviceName) continue;
+        const v = data[e.z2mKey || 'state'];
+        if (v === 'ON' || v === 'OFF') this.recordChannelState(e.channel, v === 'ON');
+      }
+    }
+  }
+
   ingestSensor(deviceName, data) {
     if (!data || typeof data !== 'object') return;
     const now = Date.now();

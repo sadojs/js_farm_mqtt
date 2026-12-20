@@ -14,4 +14,14 @@ export class VoiceController {
   ): Promise<VoiceResponse> {
     return this.voiceService.execute(req.user, body.text);
   }
+
+  /** 영향이 큰 음성 명령의 [실행]/[취소] */
+  @Post('confirm')
+  @UseGuards(JwtAuthGuard)
+  async confirm(
+    @Req() req,
+    @Body() body: { confirmId: string; accept: boolean },
+  ): Promise<VoiceResponse> {
+    return this.voiceService.confirm(req.user, String(body.confirmId || ''), body.accept === true);
+  }
 }

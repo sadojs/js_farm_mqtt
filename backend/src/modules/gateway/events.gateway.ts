@@ -355,6 +355,8 @@ export class EventsGateway implements OnGatewayConnection, OnGatewayDisconnect {
     type: string;
     title: string;
     message: string;
+    /** 확인 버튼이 필요한 경보 (예: 환경 경보 — 확인하면 다시 알림을 멈춤) */
+    ack?: { kind: string; groupId: string; key: string };
   }) {
     this.server.to(`user:${userId}`).except(ADMIN_ALERTS_ROOM).emit('notification:new', notification);
     void this.sendAdminNotification(userId, notification);

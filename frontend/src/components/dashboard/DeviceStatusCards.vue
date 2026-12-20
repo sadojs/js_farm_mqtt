@@ -81,7 +81,11 @@
                 {{ device.online ? '온라인' : '오프라인' }}
               </span>
             </div>
-            <div v-if="device.sensorData && device.online" class="sensor-chip-row">
+            <div
+              v-if="device.sensorData && Object.keys(device.sensorData).length"
+              class="sensor-chip-row"
+              :class="{ stale: isStale(device.lastSeen, now) }"
+            >
               <span
                 v-for="(val, key) in getTopSensorValues(device.sensorData)"
                 :key="key"
@@ -90,6 +94,10 @@
                 {{ SENSOR_META[key as string]?.label || key }}
                 <strong>{{ formatVal(key as string, val as number) }}{{ SENSOR_META[key as string]?.unit || '' }}</strong>
               </span>
+              <span
+                class="sensor-age"
+                :title="isStale(device.lastSeen, now) ? '20분 넘게 새 값이 없습니다. 지금 값이 아닐 수 있어요.' : '마지막으로 값을 받은 시각'"
+              >{{ isStale(device.lastSeen, now) ? '⚠ ' : '' }}{{ ageLabel(device.lastSeen, now) }}</span>
               <span
                 v-if="getBattery(device.sensorData) != null"
                 class="sensor-chip battery"
@@ -128,7 +136,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { ageLabel, isStale } from '../../utils/dataAge'
 import { useDeviceStore } from '../../stores/device.store'
 import { useGroupStore } from '../../stores/group.store'
 import { useAutomationStore } from '../../stores/automation.store'
@@ -139,6 +148,11 @@ import EquipmentIcon from '../common/EquipmentIcon.vue'
 const deviceStore = useDeviceStore()
 const groupStore = useGroupStore()
 const automationStore = useAutomationStore()
+
+// "n분 전" 표시를 30초마다 다시 계산
+const now = ref(Date.now())
+const ageTimer = setInterval(() => { now.value = Date.now() }, 30_000)
+onUnmounted(() => clearInterval(ageTimer))
 
 function getIrrigationScheduleStatus(device: Device) {
   const status = automationStore.getDeviceIrrigationStatus(device.id)
@@ -420,6 +434,14 @@ onMounted(async () => {
   flex-wrap: wrap;
 }
 
+.sensor-chip-row.stale .sensor-chip { opacity: 0.55; filter: grayscale(1); }
+.sensor-age {
+  align-self: center;
+  font-size: calc(12px * var(--content-scale, 1));
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.sensor-chip-row.stale .sensor-age { color: var(--warning-text, #92400e); font-weight: 600; }
 .sensor-chip {
   padding: 4px 10px;
   background: var(--sensor-bg);

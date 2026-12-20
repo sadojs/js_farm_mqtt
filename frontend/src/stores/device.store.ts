@@ -71,6 +71,7 @@ export const useDeviceStore = defineStore('device', () => {
     if (device) {
       if (!device.sensorData) device.sensorData = {}
       device.sensorData[sensorType] = value
+      device.lastSeen = new Date().toISOString() // 값 옆 "n분 전" 표시용
     }
   }
 

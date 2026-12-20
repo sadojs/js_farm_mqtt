@@ -7,6 +7,9 @@ export interface ChatMessage {
   timestamp: Date
   parsedBy?: 'rule' | 'claude'
   success?: boolean
+  /** 영향이 큰 명령 — [실행]/[취소]를 기다리는 중 (2분 안) */
+  confirmId?: string
+  confirmResolved?: boolean
 }
 
 export function useVoiceCommands() {
@@ -58,7 +61,10 @@ export function useVoiceCommands() {
         timestamp: new Date(),
         parsedBy: data.parsedBy,
         success: data.success,
+        confirmId: data.action === 'confirm' ? data.data?.confirmId : undefined,
       })
+      // 다른 답이 오면 이전 확인 버튼은 닫는다(서버도 이전 확인을 버림)
+      if (data.action !== 'confirm') closePendingConfirms()
 
       return data.speech
     } catch (error: any) {
@@ -77,6 +83,29 @@ export function useVoiceCommands() {
     }
   }
 
+  function closePendingConfirms() {
+    for (const m of messages.value) if (m.confirmId && !m.confirmResolved) m.confirmResolved = true
+  }
+
+  /** 화면의 [실행]/[취소] */
+  async function answerConfirm(msg: ChatMessage, accept: boolean): Promise<string> {
+    if (!msg.confirmId || msg.confirmResolved) return ''
+    msg.confirmResolved = true
+    messages.value.push({ role: 'user', text: accept ? '실행' : '취소', timestamp: new Date() })
+    isProcessing.value = true
+    try {
+      const { data } = await apiClient.post('/voice/confirm', { confirmId: msg.confirmId, accept }, { timeout: 60000 })
+      messages.value.push({ role: 'assistant', text: data.speech, timestamp: new Date(), success: data.success })
+      return data.speech
+    } catch {
+      const t = '서버와 통신에 실패했습니다. 잠시 후 다시 시도해주세요.'
+      messages.value.push({ role: 'assistant', text: t, timestamp: new Date(), success: false })
+      return t
+    } finally {
+      isProcessing.value = false
+    }
+  }
+
   function clearMessages() {
     messages.value = []
   }
@@ -85,6 +114,7 @@ export function useVoiceCommands() {
     messages,
     isProcessing,
     sendCommand,
+    answerConfirm,
     clearMessages,
   }
 }

@@ -98,9 +98,11 @@ export class DevicesService {
     gateway: Gateway,
     switchCode: string,
     value: boolean,
+    /** 관수 등 켜기 명령의 최대 유지 시간 — 온보드는 Pi(gpio-agent)가 이 시간 뒤 스스로 끈다(서버가 죽어도). */
+    maxOnMs?: number,
   ): Promise<void> {
     if (device.source === 'onboard') {
-      await this.publishOnboardRelay(gateway.gatewayId, gateway.id, switchCode, value);
+      await this.publishOnboardRelay(gateway.gatewayId, gateway.id, switchCode, value, maxOnMs);
       return;
     }
 
@@ -171,6 +173,7 @@ export class DevicesService {
     gatewayUuid: string,
     switchCode: string,
     state: boolean,
+    durationMs?: number,
   ): Promise<void> {
     // switchCode = 'relay_<slotKey>' → slotKey 추출
     const slotKey = switchCode.startsWith('relay_') ? switchCode.slice(6) : switchCode;
@@ -189,6 +192,7 @@ export class DevicesService {
       slot: slot.slotKey,
       pin: slot.gpioPin,
       state,
+      ...(state && durationMs && durationMs > 0 ? { durationMs: Math.round(durationMs) } : {}),
     });
   }
 
@@ -334,7 +338,8 @@ export class DevicesService {
       if (!switchCode || disabled.has(key)) {
         throw new BadRequestException('비활성/미매핑 채널입니다.');
       }
-      await this.controlDevice(id, userId, [{ code: switchCode, value: true }], role); // 강제 ON
+      // 강제 ON — Pi(온보드)의 자동 끄기도 타이머 시간(+1분 여유)에 맞춘다
+      await this.controlDevice(id, userId, [{ code: switchCode, value: true }], role, undefined, (minutes + 1) * 60000);
       // controlDevice 이후 최신 상태를 다시 로드해서 override 만 얹는다.
       const fresh = await this.devicesRepo.findOne({ where: { id } });
       const fs: any = fresh?.deviceSettings || settings;
@@ -826,7 +831,57 @@ export class DevicesService {
       return this.withOpenerLock(lockKey, () =>
         this.controlDeviceInner(id, userId, commands, role, callerSource, durationMs));
     }
-    return this.controlDeviceInner(id, userId, commands, role, callerSource, durationMs);
+    const result = await this.controlDeviceInner(id, userId, commands, role, callerSource, durationMs);
+    if (!callerSource) await this.applyManualIrrigationCap(id, commands);
+    return result;
+  }
+
+  // ─────────── 관수 수동 켜기 상한 ───────────
+  // 사람이 켠 관수(구역·교반기·액비모터)는 기본 60분(IRRIGATION_MANUAL_MAX_MIN) 뒤 자동으로 끈다.
+  // 더 오래 켜 두려면 타이머로 시간을 정한다(타이머가 이 상한을 덮어씀).
+  static manualIrrigationCapMs(): number {
+    const min = Number(process.env.IRRIGATION_MANUAL_MAX_MIN) || 60;
+    return Math.min(720, Math.max(1, min)) * 60_000;
+  }
+
+  static isCappedIrrigationKey(fnKey: string | null): boolean {
+    return !!fnKey && (fnKey.startsWith('zone_') || fnKey === 'mixer' || fnKey === 'fertilizer_motor');
+  }
+
+  static fnKeyOf(mapping: Record<string, string>, switchCode: string): string | null {
+    return Object.entries(mapping).find(([, code]) => code === switchCode)?.[0] ?? null;
+  }
+
+  private async applyManualIrrigationCap(id: string, commands: { code: string; value: any }[]) {
+    try {
+      const d = await this.devicesRepo.findOne({ where: { id } });
+      if (!d || d.equipmentType !== 'irrigation') return;
+      const mapping = this.getEffectiveMapping(d);
+      const s: any = d.deviceSettings || {};
+      const until = new Date(Date.now() + DevicesService.manualIrrigationCapMs()).toISOString();
+      let changed = false;
+      for (const c of commands) {
+        const on = c.value === true || c.value === 'ON' || c.value === 1;
+        const key = DevicesService.fnKeyOf(mapping, c.code);
+        if (!DevicesService.isCappedIrrigationKey(key)) continue;
+        const cur = s.channelOverrides?.[key!];
+        if (!on) {
+          // 손으로 끄면 상한 표시도 지운다(타이머는 그대로 — 타이머 해제는 cancelDeviceTimer)
+          if (cur?.autoCap) { delete s.channelOverrides[key!]; changed = true; }
+          continue;
+        }
+        if (cur?.until && new Date(cur.until).getTime() > Date.now()) continue; // 이미 타이머가 있음
+        s.channelOverrides = { ...(s.channelOverrides || {}), [key!]: { until, desiredState: true, autoCap: true } };
+        changed = true;
+      }
+      if (changed) {
+        d.deviceSettings = s;
+        await this.devicesRepo.save(d);
+        this.logger.log(`[manual-cap] ${d.name} 수동 관수 — ${Math.round(DevicesService.manualIrrigationCapMs() / 60000)}분 뒤 자동 끔`);
+      }
+    } catch (e: any) {
+      this.logger.warn(`수동 관수 상한 기록 실패: ${e?.message ?? e}`);
+    }
   }
 
   private async controlDeviceInner(
@@ -1042,8 +1097,12 @@ export class DevicesService {
 
       // onboard 관수의 일반 switch 제어 (zone, mixer, fertilizer_motor 등) → gpio-agent
       if (isOnboardIrrigation) {
+        // 켜기에는 항상 최대 유지 시간을 실어 보낸다 — 서버가 꺼져도 Pi 가 스스로 끈다.
+        // (타이머·자동제어가 준 시간이 있으면 그 시간, 아니면 수동 상한)
+        const capMs = durationMs && durationMs > 0 ? durationMs : DevicesService.manualIrrigationCapMs();
         for (const cmd of commands) {
-          await this.publishOnboardRelay(gateway.gatewayId, gateway.id, cmd.code, !!cmd.value).catch((err) =>
+          const capped = DevicesService.isCappedIrrigationKey(DevicesService.fnKeyOf(mapping, cmd.code));
+          await this.publishOnboardRelay(gateway.gatewayId, gateway.id, cmd.code, !!cmd.value, capped ? capMs : undefined).catch((err) =>
             this.logger.warn(`onboard relay ${cmd.code} 실패: ${err.message}`)
           );
         }

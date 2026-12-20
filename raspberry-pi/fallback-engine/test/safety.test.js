@@ -115,3 +115,30 @@ test('서버 복귀(grace) 중에는 서버 GPIO 명령을 통과시킨다 — �
   assert.strictEqual(fsm.serverBack(), false);
   assert.strictEqual(gate.shouldExecute({ state: true }), false);
 });
+
+test('Zigbee 관수 구역도 z2m 상태 보고로 켜짐을 기록하고, 최대 가동 시간이 지나면 끈다', () => {
+  const client = fakeClient();
+  const entry = { channel: 'zb_zone_1', type: 'zigbee', friendlyName: 'irr-ctrl', z2mKey: 'state_l2' };
+  const cm = { irrigation: [entry], fertilizer: [] };
+  const store = {
+    channelMapping: () => cm,
+    findMapping: (ch) => (ch === entry.channel ? entry : null),
+    getChannels: (cat) => (cm[cat] || []).map((e) => e.channel),
+    irrigationSchedules: () => [],
+    config: () => ({ irrigationEnabled: true, irrigationMaxRuntimeMinutes: 30 }),
+  };
+  const relay = new RelayBridge({ client, gatewayId: 'gw', store });
+  const queue = fakeQueue();
+  const ev = new RuleEvaluator({ store, queue, rain: {}, relayBridge: relay, gatewayId: 'gw' });
+  ev.ingestZigbeeState('other-device', { state_l2: 'ON' });
+  assert.strictEqual(ev.state.channels.zb_zone_1, undefined);
+  ev.ingestZigbeeState('irr-ctrl', { state_l2: 'ON', linkquality: 90 });
+  assert.strictEqual(ev.state.channels.zb_zone_1.state, true);
+  ev.state.channels.zb_zone_1.onSince = new Date(Date.now() - 31 * 60_000);
+  require('../lib/rule-evaluator/irrigation').evaluate({ cfg: store.config(), store, state: ev.state, now: new Date(), relay, queue });
+  const off = client.published.find((p) => p.topic === 'farm/gw/z2m/irr-ctrl/set');
+  assert.deepStrictEqual(off?.payload, { state_l2: 'OFF' });
+  assert.ok(queue.items.some((e) => e.payload?.rule === 'irrigation-timeout'));
+  ev.ingestZigbeeState('irr-ctrl', { state_l2: 'OFF' });
+  assert.strictEqual(ev.state.channels.zb_zone_1.state, false);
+});

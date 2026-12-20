@@ -12,7 +12,7 @@ import { EventsGateway } from '../gateway/events.gateway';
 import { DevicesService } from '../devices/devices.service';
 import { isGatewayLatched } from '../../common/emergency/emergency-latch';
 
-interface ScheduledAction {
+export interface ScheduledAction {
   time: number; // ms offset from start
   type: 'zone_on' | 'zone_off' | 'mixer_on' | 'mixer_off' | 'fertilizer_on' | 'fertilizer_off';
   switchCode: string;
@@ -20,6 +20,18 @@ interface ScheduledAction {
   label: string;
   /** 구역 액션의 기능 키(zone_1 등) — 수동 타이머가 잡고 있는 구역이면 건너뛰기 위해 */
   fnKey?: string;
+  /** 켜기 액션: 이 시간이 지나면 Pi 가 스스로 끈다(서버가 죽어도 밸브가 열린 채 남지 않게) */
+  maxOnMs?: number;
+}
+
+/** 켜기마다 짝이 되는 끄기까지의 시간 + 여유 2분을 최대 유지 시간으로 붙인다 */
+export function attachMaxOn(actions: ScheduledAction[], marginMs = 2 * 60_000): ScheduledAction[] {
+  actions.forEach((a, i) => {
+    if (!a.value) return;
+    const off = actions.slice(i + 1).find((b) => !b.value && b.switchCode === a.switchCode);
+    a.maxOnMs = off ? off.time - a.time + marginMs : undefined;
+  });
+  return actions;
 }
 
 /** 서버 재시작에도 남는 관수 진행 표시 (device_settings.irrigationRun) */
@@ -131,7 +143,7 @@ export class IrrigationSchedulerService implements OnApplicationBootstrap {
         if (action.value && this.activeIrrigations.get(active.ruleId) !== active) return; // 중지됨 — ON 재시도 금지
       }
       try {
-        await this.devicesService.publishDeviceSwitch(active.device, active.gateway, action.switchCode, action.value);
+        await this.devicesService.publishDeviceSwitch(active.device, active.gateway, action.switchCode, action.value, action.maxOnMs);
         if (i > 0) this.logger.log(`관수 명령 재시도 성공(${i + 1}회째): ${action.label}`);
         return;
       } catch (err: any) {
@@ -487,7 +499,7 @@ export class IrrigationSchedulerService implements OnApplicationBootstrap {
     }
 
     actions.sort((a, b) => a.time - b.time);
-    return actions;
+    return attachMaxOn(actions);
   }
 
   /** 특정 장비의 가동 정보 조회 */
@@ -621,7 +633,8 @@ export class IrrigationSchedulerService implements OnApplicationBootstrap {
     if (chOv && typeof chOv === 'object') {
       const nowMs = Date.now();
       for (const [key, o] of Object.entries<any>(chOv)) {
-        if (o?.until && new Date(o.until).getTime() > nowMs) held.add(key);
+        // 수동 켜기 상한(autoCap)은 타이머가 아니다 — 예약 관수를 막지 않는다
+        if (o?.until && !o.autoCap && new Date(o.until).getTime() > nowMs) held.add(key);
       }
     }
     return held;

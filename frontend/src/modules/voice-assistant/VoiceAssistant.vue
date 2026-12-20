@@ -45,7 +45,13 @@
             :class="msg.role"
           >
             <span class="msg-icon">{{ msg.role === 'user' ? '🧑' : '🤖' }}</span>
-            <span class="msg-text">{{ msg.text }}</span>
+            <span class="msg-text">
+              {{ msg.text }}
+              <span v-if="msg.confirmId && !msg.confirmResolved" class="confirm-btns">
+                <button type="button" class="confirm-btn run" :disabled="isProcessing" @click="onConfirm(msg, true)">실행</button>
+                <button type="button" class="confirm-btn" :disabled="isProcessing" @click="onConfirm(msg, false)">취소</button>
+              </span>
+            </span>
           </div>
 
           <!-- 듣는 중 표시 -->
@@ -103,7 +109,7 @@ import { useVoiceRecognition } from './useVoiceRecognition'
 import { useVoiceCommands } from './useVoiceCommands'
 
 const { isSupported, isListening, interimText, startListening, stopListening, speak, cancelSpeak, unlockAudio } = useVoiceRecognition()
-const { messages, isProcessing, sendCommand } = useVoiceCommands()
+const { messages, isProcessing, sendCommand, answerConfirm } = useVoiceCommands()
 
 const panelOpen = ref(false)
 const textInput = ref('')
@@ -199,6 +205,16 @@ async function handleTextInput() {
 async function processCommand(text: string) {
   const speech = await sendCommand(text)
   // TTS로 응답 읽기 (지원 브라우저에서만)
+  if (speech && isSupported) {
+    isSpeaking.value = true
+    await speak(speech)
+    isSpeaking.value = false
+  }
+}
+
+async function onConfirm(msg: (typeof messages.value)[number], accept: boolean) {
+  unlockAudio()
+  const speech = await answerConfirm(msg, accept)
   if (speech && isSupported) {
     isSpeaking.value = true
     await speak(speech)
@@ -400,6 +416,15 @@ watch(() => messages.value.length, () => {
   padding: 8px 12px;
   max-width: 80%;
 }
+
+.confirm-btns { display: flex; gap: 8px; margin-top: 8px; }
+.confirm-btn {
+  min-height: 40px; padding: 6px 16px; border-radius: 8px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--border-color, #d0d0d0); background: var(--bg-card, #fff); color: var(--text-primary, #333);
+  font-size: calc(14px * var(--content-scale, 1));
+}
+.confirm-btn.run { background: var(--accent, #2e7d32); border-color: var(--accent, #2e7d32); color: #fff; }
+.confirm-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .msg-icon {
   font-size: calc(18px * var(--content-scale, 1));

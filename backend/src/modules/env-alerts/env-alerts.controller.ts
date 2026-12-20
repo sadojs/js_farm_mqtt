@@ -1,4 +1,4 @@
-import { Controller, Get, Put, Param, Body, UseGuards } from '@nestjs/common';
+import { Controller, Get, Put, Post, Param, Body, UseGuards } from '@nestjs/common';
 import { EnvAlertsService } from './env-alerts.service';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../common/guards/roles.guard';
@@ -29,5 +29,11 @@ export class EnvAlertsController {
     @Body() body: { items?: any[]; channel?: string },
   ) {
     return this.service.save(this.getEffectiveUserId(user), groupId, body ?? {});
+  }
+
+  /** 경보 확인 — 다시 알림을 멈춘다 (농장 사용자도 가능) */
+  @Post('groups/:groupId/ack')
+  ack(@CurrentUser() user: any, @Param('groupId') groupId: string, @Body() body: { key?: string }) {
+    return this.service.ack(this.getEffectiveUserId(user), groupId, body?.key);
   }
 }

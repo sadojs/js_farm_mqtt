@@ -7,7 +7,11 @@ export interface Notification {
   title: string
   message: string
   timeout?: number
+  /** 확인이 필요한 경보 — 토스트에 [확인했어요] 버튼, 누를 때까지 닫히지 않음 */
+  ack?: NotificationAck
 }
+
+export interface NotificationAck { kind: string; groupId: string; key: string }
 
 // 알림 센터용 항목 (영구 보관, 읽음 상태 관리)
 export interface NotificationCenterItem {
@@ -30,9 +34,10 @@ export const useNotificationStore = defineStore('notification', () => {
 
   let nextId = 0
 
-  function add(type: Notification['type'], title: string, message: string, timeout = 5000) {
+  function add(type: Notification['type'], title: string, message: string, timeout = 5000, ack?: NotificationAck) {
     const id = String(++nextId)
-    notifications.value.push({ id, type, title, message, timeout })
+    if (ack) timeout = 0 // 확인할 때까지 남겨 둔다
+    notifications.value.push({ id, type, title, message, timeout, ack })
     if (timeout > 0) {
       setTimeout(() => remove(id), timeout)
     }
