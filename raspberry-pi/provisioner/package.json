@@ -1,0 +1,14 @@
+{
+  "name": "smartfarm-pi-provisioner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "게이트웨이 준비 도우미 — SD 카드 굽기부터 기본 기능 시험까지 (이 맥 전용)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

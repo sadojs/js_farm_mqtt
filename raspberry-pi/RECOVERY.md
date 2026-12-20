@@ -2,6 +2,8 @@
 
 > Wi-Fi 연결이 끊겼거나 reverse tunnel이 동작하지 않을 때 라즈베리파이에 접근하는 방법.
 
+> **2026-12 이후 게이트웨이 준비 도우미(`provisioner/`)로 만든 Pi 는 다릅니다**: 유선 복구 주소 `192.168.100.100`, 계정 `smartfarm`, 키 `~/.ssh/smartfarm_pi_provision` 로만 접속(비밀번호 로그인 없음). 노트북은 `192.168.100.10/24` 로 맞춘 뒤 `ssh -i ~/.ssh/smartfarm_pi_provision smartfarm@192.168.100.100`. 자세한 것은 [provisioner/README.md](provisioner/README.md). 아래 내용은 예전 골든 이미지 기준입니다.
+
 ## 1. 비상 접근 경로 요약
 
 | 상황 | 접근 경로 | 자격증명 |
