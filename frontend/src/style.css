@@ -220,6 +220,8 @@ html {
   max-width: 100%;
 }
 body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
   touch-action: manipulation;
   overscroll-behavior-y: none;
   overflow-x: clip;

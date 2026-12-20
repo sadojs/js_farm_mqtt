@@ -155,7 +155,7 @@ function milestoneTypeLabel(type: string) {
 }
 
 .milestone-type-tag {
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   padding: 2px 6px;
   border-radius: 10px;
   background: #e0f2f1;
@@ -178,7 +178,7 @@ function milestoneTypeLabel(type: string) {
 }
 
 .priority-badge {
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   padding: 2px 6px;
   border-radius: 10px;
   background: #ff5722;
@@ -186,7 +186,7 @@ function milestoneTypeLabel(type: string) {
 }
 
 .milestone-threshold {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #888);
   margin-bottom: 2px;
 }

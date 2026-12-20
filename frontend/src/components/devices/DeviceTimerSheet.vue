@@ -148,7 +148,7 @@ watch(
 .tmr-ic { color: #0e7490; }
 .tmr-sub { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted, #5b6470); margin: 4px 0 12px; line-height: 1.5; }
 
-.tmr-section-label { font-size: calc(11px * var(--content-scale, 1)); font-weight: 800; color: var(--text-muted, #8891a0); margin: 10px 0 6px; }
+.tmr-section-label { font-size: calc(12px * var(--content-scale, 1)); font-weight: 800; color: var(--text-muted, #8891a0); margin: 10px 0 6px; }
 
 .tmr-dir-row { display: flex; gap: 8px; }
 .tmr-dir-chip {

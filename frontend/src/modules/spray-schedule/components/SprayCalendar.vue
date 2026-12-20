@@ -251,7 +251,7 @@ function onDrop(date: string) {
 }
 .btn-add-single:hover { background: var(--accent-hover); }
 .legend { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding: 2px 2px 0; }
-.legend::before { content: '약종'; font-size: calc(10px * var(--content-scale, 1)); font-weight: 700; color: var(--text-muted); margin-right: 2px; }
+.legend::before { content: '약종'; font-size: calc(12px * var(--content-scale, 1)); font-weight: 700; color: var(--text-muted); margin-right: 2px; }
 .legend-item { display: inline-flex; align-items: center; gap: 5px; font-size: var(--font-size-caption); color: var(--text-secondary); }
 .grid-head {
   display: grid;
@@ -292,7 +292,7 @@ function onDrop(date: string) {
 .day-num.sat { color: var(--text-info-banner); }
 .plant-badge {
   color: #fff;
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   border-radius: 6px;
   padding: 1px 6px;
@@ -308,7 +308,7 @@ function onDrop(date: string) {
   border-radius: 4px;
   padding: 3px 6px;
   cursor: grab;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   line-height: 1.3;
   min-width: 0;
   overflow: hidden;
@@ -317,7 +317,7 @@ function onDrop(date: string) {
 .chip-line1 { display: flex; align-items: center; gap: 3px; font-weight: 700; color: var(--text-primary); min-width: 0; }
 .chip-icon { flex: 0 0 auto; line-height: 1; }
 .chip-main { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chip-line2 { display: block; color: var(--text-secondary); font-size: calc(10px * var(--content-scale, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip-line2 { display: block; color: var(--text-secondary); font-size: calc(12px * var(--content-scale, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bee-tag {
   display: inline-block;
   margin-left: 3px;
@@ -325,7 +325,7 @@ function onDrop(date: string) {
   border-radius: 4px;
   background: var(--warning-bg);
   color: var(--warning-text);
-  font-size: calc(9px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
 }
 .time-tag {
@@ -335,7 +335,7 @@ function onDrop(date: string) {
   border-radius: 4px;
   background: var(--accent-bg);
   color: var(--accent);
-  font-size: calc(9px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
 }
 @media (max-width: 768px) {
@@ -354,8 +354,8 @@ function onDrop(date: string) {
   .zone-filter::-webkit-scrollbar { display: none; }
   .chip { flex: 0 0 auto; padding: 5px 10px; }
   .legend { gap: 10px; }
-  .day-num { font-size: calc(11px * var(--content-scale, 1)); }
-  .plant-badge { font-size: calc(9px * var(--content-scale, 1)); padding: 1px 4px; }
-  .event-chip { font-size: calc(10px * var(--content-scale, 1)); padding: 2px 4px; }
+  .day-num { font-size: calc(12px * var(--content-scale, 1)); }
+  .plant-badge { font-size: calc(12px * var(--content-scale, 1)); padding: 1px 4px; }
+  .event-chip { font-size: calc(12px * var(--content-scale, 1)); padding: 2px 4px; }
 }
 </style>

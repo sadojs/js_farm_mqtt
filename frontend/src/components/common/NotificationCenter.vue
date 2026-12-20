@@ -166,7 +166,7 @@ onUnmounted(() => {
   background: var(--danger);
   color: white;
   border-radius: 9px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -323,7 +323,7 @@ onUnmounted(() => {
 }
 
 .item-time {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-muted);
 }
 

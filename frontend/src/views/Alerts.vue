@@ -29,7 +29,8 @@
         <h3>활성 측정기가 없습니다</h3>
         <p v-if="standbySensors.length > 0">대기 목록에서 측정기를 활성화하세요.</p>
         <p v-else>장치를 등록하고 측정기를 활성화하세요.</p>
-        <router-link to="/gateways" class="empty-cta-link">게이트웨이 관리</router-link>
+        <router-link v-if="!authStore.isFarmUser" to="/gateways" class="empty-cta-link">게이트웨이 관리</router-link>
+        <p v-else>농장 관리자에게 측정기 등록을 요청해 주세요.</p>
       </div>
       <div v-else class="sensor-grid">
         <div v-for="s in activeSensors" :key="s.deviceId + s.sensorType" class="sensor-card">
@@ -194,6 +195,8 @@ import { useRoute } from 'vue-router'
 import { sensorAlertsApi, type SensorAlert, type SensorEntry, type AlertDetail } from '../api/sensor-alerts.api'
 import { useNotificationStore } from '../stores/notification.store'
 import { useConfirm } from '../composables/useConfirm'
+import { useAuthStore } from '../stores/auth.store'
+const authStore = useAuthStore()
 const { confirm: confirmDialog } = useConfirm()
 
 const notificationStore = useNotificationStore()
@@ -255,6 +258,19 @@ const SENSOR_TYPE_LABELS: Record<string, string> = {
   humidity_outdoor_1: '외부 습도 1',
   humidity_outdoor_2: '외부 습도 2',
   humidity_outdoor_3: '외부 습도 3',
+  // 측정기 상태·기타
+  battery: '배터리',
+  linkquality: '신호 세기',
+  illuminance: '밝기',
+  illuminance_lux: '밝기',
+  rain_detection: '비 감지',
+  rain_intensity: '비 세기',
+  co2: 'CO2',
+  soil_moisture: '토양 수분',
+  soil_temperature: '토양 온도',
+  wind_speed: '풍속',
+  ec: 'EC',
+  ph: 'pH',
 }
 
 const SENSOR_ICONS: Record<string, string> = {
@@ -315,7 +331,7 @@ const filteredAlerts = computed(() => {
 function alertTypeLabel(type: string) { return ALERT_TYPE_LABELS[type] || type }
 function sensorTypeLabel(type: string) {
   const ko = SENSOR_TYPE_LABELS[type]
-  return ko ? `${ko} (${type})` : type
+  return ko ?? type
 }
 function sensorIcon(type: string) { return SENSOR_ICONS[type] || '📡' }
 

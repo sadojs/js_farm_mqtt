@@ -155,7 +155,7 @@ async function save() {
 }
 .preview-emoji { font-size: calc(24px * var(--content-scale, 1)); }
 .preview-label { font-size: calc(15px * var(--content-scale, 1)); font-weight: 700; color: var(--text-primary); }
-.preview-sub { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-muted); }
+.preview-sub { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); }
 
 .form-group label {
   display: block;

@@ -933,7 +933,7 @@ onMounted(() => {
 }
 .info-footer[open] summary::before { transform: rotate(90deg); }
 .info-footer-hint {
-  font-size: calc(11px * var(--content-scale, 1)); color: var(--color-text-secondary, #9ca3af);
+  font-size: calc(12px * var(--content-scale, 1)); color: var(--color-text-secondary, #9ca3af);
   font-weight: 400; margin-left: 4px;
 }
 .info-footer[open] .info-footer-hint { display: none; }

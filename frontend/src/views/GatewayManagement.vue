@@ -852,7 +852,7 @@ const vClickOutside: Directive<HTMLElement, () => void> = {
   color: #fff;
 }
 .chip-count {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   background: rgba(0, 0, 0, 0.1);
   padding: 1px 6px;
@@ -985,7 +985,7 @@ const vClickOutside: Directive<HTMLElement, () => void> = {
 }
 .gateway-id-chip {
   font-family: ui-monospace, monospace;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   background: var(--bg-badge);
   color: var(--text-muted);
   padding: 1px 6px;
@@ -1081,7 +1081,7 @@ const vClickOutside: Directive<HTMLElement, () => void> = {
 }
 .conn-cell:last-child { border-right: none; }
 .conn-label {
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--text-muted);
@@ -1132,8 +1132,8 @@ const vClickOutside: Directive<HTMLElement, () => void> = {
   color: var(--text-primary);
   max-width: 200px;
 }
-.zone-saving { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-muted); }
-.last-seen { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-muted); white-space: nowrap; }
+.zone-saving { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); }
+.last-seen { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); white-space: nowrap; }
 
 /* 액션 버튼 */
 .card-actions {

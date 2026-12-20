@@ -110,6 +110,10 @@
           <span class="link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
           <span>자동 제어 설정</span>
         </router-link>
+        <router-link to="/gateways" class="sidebar-link">
+          <span class="link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+          <span>게이트웨이</span>
+        </router-link>
         <router-link v-if="featureOn('work_log')" to="/work-log" class="sidebar-link">
           <span class="link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14l2 2 4-4"/></svg></span>
           <span>농작업 일정</span>
@@ -212,6 +216,7 @@
         <div class="mobile-fontsize-toggle" aria-label="글자 크기">
           <button :class="['btn-font-md', { active: fontSize === 'md' }]" @click="setFontSize('md')" aria-label="보통">가</button>
           <button :class="['btn-font-lg', { active: fontSize === 'lg' }]" @click="setFontSize('lg')" aria-label="크게">가</button>
+          <button :class="['btn-font-xl', { active: fontSize === 'xl' }]" @click="setFontSize('xl')" aria-label="아주 크게">가</button>
         </div>
         <NotificationCenter />
       </div>
@@ -338,6 +343,10 @@
         <router-link to="/automation" class="sidebar-link" @click="isDrawerOpen = false">
           <span class="link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
           <span>자동 제어 설정</span>
+        </router-link>
+        <router-link to="/gateways" class="sidebar-link" @click="isDrawerOpen = false">
+          <span class="link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+          <span>게이트웨이</span>
         </router-link>
         <router-link v-if="featureOn('work_log')" to="/work-log" class="sidebar-link" @click="isDrawerOpen = false">
           <span class="link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14l2 2 4-4"/></svg></span>
@@ -516,10 +525,10 @@ function updateClock() {
 }
 
 // 폰트 크기 조절 (localStorage에 저장)
-// 2단계: 보통(md, 기본) / 크게(lg). 기존 'sm'(작게)은 제거.
-type FontSize = 'md' | 'lg'
-// 기존에 저장된 'sm'(작게)은 이제 없으므로 'md'(보통)로 승격
-const fontSize = ref<FontSize>(localStorage.getItem('sf-font-size') === 'lg' ? 'lg' : 'md')
+// 3단계: 보통(md, 기본) / 크게(lg 1.2배) / 아주 크게(xl 1.4배). 기존 'sm'(작게)은 'md'로 승격.
+type FontSize = 'md' | 'lg' | 'xl'
+const savedFont = localStorage.getItem('sf-font-size')
+const fontSize = ref<FontSize>(savedFont === 'lg' || savedFont === 'xl' ? savedFont : 'md')
 
 function setFontSize(size: FontSize) {
   fontSize.value = size
@@ -627,7 +636,7 @@ body {
   /* 텍스트 */
   --text-primary: #333333;
   --text-secondary: #555555;
-  --text-muted: #999999;
+  --text-muted: #6b6b6b; /* 흰 바탕 5.3:1 — 40~70대·햇빛 가독성 (이전 #999 는 2.8:1) */
   --text-link: #666666;
   --text-info-banner: #1565c0;
   /* 테두리 */
@@ -653,7 +662,7 @@ body {
   --text: var(--text-primary);
   --color-text: var(--text-primary);
   --text-tertiary: var(--text-muted);
-  --text-disabled: var(--text-muted);
+  --text-disabled: #9e9e9e; /* 비활성은 일부러 흐리게(글자 정보 아님) */
   --bg-subtle: var(--bg-hover);
   --radius-pill: 999px;
   /* 위험색 */
@@ -708,7 +717,7 @@ body {
   --bg-info-banner: #1a2a3a;
   --text-primary: #e8e8e8;
   --text-secondary: #b0b0b0;
-  --text-muted: #808080;
+  --text-muted: #a3a3a3; /* 어두운 바탕 4.5:1 이상 */
   --text-link: #b0b0b0;
   --text-info-banner: #64b5f6;
   --border-color: #404040;
@@ -835,21 +844,51 @@ body {
   --font-size-tiny: 16px;
 }
 
-/* 제목줄(페이지/카드/섹션)은 확대 제외 → 변수만 기본값으로 되돌린다.
+/* '아주 크게' 글자에서는 구역 화면 장치 카드 2열이 너무 좁다 → 휴대폰에서는 1열 */
+@media (max-width: 768px) {
+  #app.content-size-xl .device-sub-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* 아주 크게(xl): 본문 1.4배 */
+#app.content-size-xl .main-content {
+  --content-scale: 1.4;
+  --font-size-display: 53px;
+  --font-size-title: 36px;
+  --font-size-subtitle: 31px;
+  --font-size-body: 25px;
+  --font-size-label: 22px;
+  --font-size-caption: 20px;
+  --font-size-tiny: 18px;
+}
+
+/* 제목줄(페이지/카드/섹션)은 본문보다 덜 키운다(크게 1.1배 / 아주 크게 1.2배) — 제목이 두세 줄로 넘치지 않게.
    variable 상속이라 그 안의 텍스트·이모지·아이콘·여백이 전부 기본 크기가 되고,
    zoom 방식과 달리 오프셋/이중축소/여백팽창이 전혀 없다. */
 #app.content-size-lg .main-content :is(
   .page-header, .card-header, .section-header, .panel-header,
   .card-title, .section-title, .widget-title, .page-title
 ) {
-  --content-scale: 1;
-  --font-size-display: 38px;
-  --font-size-title: 26px;
-  --font-size-subtitle: 22px;
-  --font-size-body: 18px;
-  --font-size-label: 16px;
-  --font-size-caption: 14px;
-  --font-size-tiny: 13px;
+  --content-scale: 1.1;
+  --font-size-display: 42px;
+  --font-size-title: 29px;
+  --font-size-subtitle: 24px;
+  --font-size-body: 20px;
+  --font-size-label: 18px;
+  --font-size-caption: 15px;
+  --font-size-tiny: 14px;
+}
+#app.content-size-xl .main-content :is(
+  .page-header, .card-header, .section-header, .panel-header,
+  .card-title, .section-title, .widget-title, .page-title
+) {
+  --content-scale: 1.2;
+  --font-size-display: 46px;
+  --font-size-title: 31px;
+  --font-size-subtitle: 26px;
+  --font-size-body: 22px;
+  --font-size-label: 19px;
+  --font-size-caption: 17px;
+  --font-size-tiny: 16px;
 }
 
 #app {
@@ -972,7 +1011,7 @@ body {
 
 /* 섹션 그룹 라벨 */
 .nav-section-label {
-  font-size: calc(10.5px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -1116,7 +1155,7 @@ body {
 }
 
 .sidebar-version {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-muted);
 }
 
@@ -1375,9 +1414,10 @@ body {
     justify-content: center;
   }
 
-  .btn-font-sm { font-size: calc(11px * var(--content-scale, 1)); }
+  .btn-font-sm { font-size: calc(12px * var(--content-scale, 1)); }
   .btn-font-md { font-size: calc(13px * var(--content-scale, 1)); }
   .btn-font-lg { font-size: calc(15px * var(--content-scale, 1)); }
+  .btn-font-xl { font-size: calc(17px * var(--content-scale, 1)); }
 
   .mobile-fontsize-toggle button.active {
     background: var(--accent-bg);

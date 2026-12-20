@@ -538,7 +538,7 @@ function gaugeFillStyle(value: number, min: number, max: number) {
 .widget-badge {
   padding: 2px 10px;
   border-radius: 12px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.3px;
@@ -573,7 +573,7 @@ function gaugeFillStyle(value: number, min: number, max: number) {
 }
 
 .widget-hint {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-muted);
   line-height: 1.4;
 }
@@ -706,7 +706,7 @@ function gaugeFillStyle(value: number, min: number, max: number) {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   margin-top: 2px;
 }

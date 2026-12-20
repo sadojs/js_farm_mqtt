@@ -296,10 +296,10 @@ const confirmRemove = async () => {
 .remove-section-label.actuator { background: var(--accent-bg); color: var(--accent); }
 .dep-loading { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); flex-shrink: 0; }
 .dep-warning {
-  font-size: calc(11px * var(--content-scale, 1)); color: var(--danger);
+  font-size: calc(12px * var(--content-scale, 1)); color: var(--danger);
   flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
 }
-.pair-hint { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-muted); font-weight: 400; }
+.pair-hint { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); font-weight: 400; }
 .remove-warning-banner {
   margin: 0 16px; padding: 10px 14px;
   background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25);

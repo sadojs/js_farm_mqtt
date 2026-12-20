@@ -32,8 +32,8 @@
           <template v-else-if="log.conditionsMet?.type === 'relay'">
             <span v-for="name in (log.actionsExecuted?.deviceNames || [])" :key="name" class="summary-chip device">{{ name }}</span>
             <span v-if="log.conditionsMet?.equipmentType" class="summary-chip">{{ formatEquipmentType(log.conditionsMet.equipmentType) }}</span>
-            <span v-if="log.conditionsMet?.field" class="summary-chip">{{ log.conditionsMet.field }}</span>
-            <span class="summary-chip">{{ log.conditionsMet?.relayOnMinutes }}분 ON / {{ log.conditionsMet?.relayOffMinutes }}분 OFF</span>
+            <span v-if="log.conditionsMet?.field" class="summary-chip">{{ fieldLabel(log.conditionsMet.field) }}</span>
+            <span v-if="log.conditionsMet?.relayOnMinutes && log.conditionsMet?.relayOffMinutes" class="summary-chip">{{ log.conditionsMet.relayOnMinutes }}분 동작 / {{ log.conditionsMet.relayOffMinutes }}분 대기</span>
           </template>
           <!-- 일반 자동화 로그 -->
           <template v-else>
@@ -57,6 +57,15 @@
 import { ref, onMounted } from 'vue'
 import { automationLogApi, type AutomationLogEntry } from '../../api/automation-log.api'
 import EmptyState from '../common/EmptyState.vue'
+
+// 로그의 조건 이름(내부 영어) → 한국어
+const FIELD_LABEL_KO: Record<string, string> = {
+  temperature: '온도', humidity: '습도', time: '시간', hour: '시간',
+  internal_temp: '내부 온도', internal_humidity: '내부 습도', external_temp: '외부 온도', external_humidity: '외부 습도',
+  soil_moisture: '토양 수분', co2: 'CO2', rainfall: '비', illuminance_lux: '밝기',
+}
+function fieldLabel(f: string) { return FIELD_LABEL_KO[f] ?? f }
+
 
 const logs = ref<AutomationLogEntry[]>([])
 const loading = ref(true)
@@ -157,7 +166,7 @@ function formatTime(dateStr: string): string {
 .log-status {
   padding: 2px 8px;
   border-radius: 6px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 600;
   flex-shrink: 0;
 }
@@ -188,7 +197,7 @@ function formatTime(dateStr: string): string {
   padding-left: 4px;
 }
 .summary-chip {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary);
   background: var(--bg-badge);
   padding: 2px 8px;

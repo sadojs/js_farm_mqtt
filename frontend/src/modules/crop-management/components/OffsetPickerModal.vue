@@ -201,7 +201,7 @@ async function apply(offset: number, source: string, borrowedGroupId?: string) {
 }
 
 .current-label {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #888);
   margin-bottom: 4px;
 }
@@ -298,7 +298,7 @@ async function apply(offset: number, source: string, borrowedGroupId?: string) {
 }
 
 .hint {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #999);
   margin: 0;
   line-height: 1.4;

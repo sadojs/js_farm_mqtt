@@ -221,7 +221,7 @@ onMounted(async () => {
 .device-name { font-size: calc(15px * var(--content-scale, 1)); font-weight: 700; color: var(--text-primary); }
 .device-meta { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); }
 
-.badge { font-size: calc(11px * var(--content-scale, 1)); padding: 2px 8px; border-radius: 99px; font-weight: 700; }
+.badge { font-size: calc(12px * var(--content-scale, 1)); padding: 2px 8px; border-radius: 99px; font-weight: 700; }
 .badge-fert { background: color-mix(in srgb, var(--color-success, #10b981) 15%, transparent); color: var(--color-success, #10b981); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
 </style>

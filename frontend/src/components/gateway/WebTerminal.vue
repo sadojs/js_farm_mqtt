@@ -194,7 +194,7 @@ watch(() => props.gatewayId, () => {
 }
 
 .status-badge {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   padding: 2px 8px;
   border-radius: 10px;
 }
@@ -204,7 +204,7 @@ watch(() => props.gatewayId, () => {
 .status-badge.error      { color: #f85149; background: #2a0d0d; }
 
 .btn-reconnect {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   padding: 3px 10px;
   border-radius: 4px;
   border: 1px solid #30363d;

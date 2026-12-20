@@ -187,7 +187,7 @@ function openStatus(id: string, name: string) {
 .zo-tile.clickable:hover, .zo-tile.clickable:focus-visible { border-color: var(--accent); outline: none; }
 .zo-tile.stale b { color: var(--text-muted); }
 .zo-tile.stale .zo-hint { color: var(--warning-text, #92400e); font-weight: 600; }
-.zo-hint { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-muted); }
+.zo-hint { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); }
 .zo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .zo-box { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--bg-hover); min-width: 0; }
 .zo-muted { margin: 0; color: var(--text-muted); font-size: calc(13px * var(--content-scale, 1)); line-height: 1.5; }

@@ -422,7 +422,9 @@ onMounted(async () => {
   font-size: var(--font-size-caption);
 }
 .lang-btn.active { background: var(--bg-card); color: var(--accent); box-shadow: var(--shadow-card); }
-.mode-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border-light); }
+.mode-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border-light); overflow-x: auto; scrollbar-width: none; }
+.mode-tabs::-webkit-scrollbar { display: none; }
+.mode-tab { white-space: nowrap; flex-shrink: 0; }
 .mode-tab {
   border: none;
   background: none;
@@ -497,7 +499,7 @@ onMounted(async () => {
   margin-left: 6px;
   padding: 1px 6px;
   border-radius: 6px;
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   vertical-align: middle;
 }
@@ -514,7 +516,9 @@ onMounted(async () => {
 }
 .worker-add:hover, .worker-add.active { background: var(--accent-bg); }
 .worker-detail { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-.tabs { display: flex; gap: 4px; background: var(--bg-hover); border-radius: 10px; padding: 4px; align-self: flex-start; }
+.tabs { display: flex; gap: 4px; background: var(--bg-hover); border-radius: 10px; padding: 4px; align-self: flex-start; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs .tab { white-space: nowrap; flex-shrink: 0; }
 .tab {
   border: none;
   background: none;
@@ -534,7 +538,7 @@ onMounted(async () => {
   border-radius: 6px;
   background: var(--danger-badge-bg, #fee2e2);
   color: var(--danger-badge-text, #b91c1c);
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   vertical-align: middle;
 }
@@ -566,13 +570,13 @@ onMounted(async () => {
   margin-left: 6px;
   padding: 1px 6px;
   border-radius: 6px;
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   vertical-align: middle;
 }
 .badge.warn { background: var(--warning-bg); color: var(--warning-text); }
 .badge.muted { background: var(--bg-hover); color: var(--text-secondary); }
 .worker-add { flex: 1 1 100%; }
-  .tabs { flex-wrap: wrap; }
+  .tabs { flex-wrap: nowrap; } /* 줄바꿈 대신 가로로 밀기 */
 }
 </style>

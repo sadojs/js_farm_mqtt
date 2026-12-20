@@ -747,7 +747,7 @@ onMounted(async () => {
   display: inline-block;
   padding: 2px 8px;
   border-radius: 6px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   letter-spacing: 0.02em;
   flex-shrink: 0;

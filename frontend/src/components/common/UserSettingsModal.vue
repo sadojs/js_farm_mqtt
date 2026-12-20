@@ -16,6 +16,7 @@
             <div class="font-size-buttons">
               <button :class="{ active: fontSize === 'md' }" @click="$emit('set-font', 'md')">보통</button>
               <button :class="{ active: fontSize === 'lg' }" @click="$emit('set-font', 'lg')">크게</button>
+              <button :class="{ active: fontSize === 'xl' }" @click="$emit('set-font', 'xl')">아주 크게</button>
             </div>
           </div>
 
@@ -164,7 +165,7 @@ defineProps<{
 
 defineEmits<{
   close: []
-  'set-font': [size: 'md' | 'lg']
+  'set-font': [size: 'md' | 'lg' | 'xl']
   'set-theme': [mode: 'light' | 'dark']
   'toggle-crop': []
   'toggle-feature': [key: FeatureKey]
@@ -328,14 +329,14 @@ const featureMeta = FEATURE_META
 .setting-text { min-width: 0; padding-right: 12px; }
 .setting-sub {
   display: block;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-muted);
   margin-top: 2px;
   max-width: 34ch;
   line-height: 1.4;
 }
 
-.font-size-buttons button:nth-child(1) { font-size: calc(11px * var(--content-scale, 1)); }
+.font-size-buttons button:nth-child(1) { font-size: calc(12px * var(--content-scale, 1)); }
 .font-size-buttons button:nth-child(2) { font-size: calc(13px * var(--content-scale, 1)); }
 .font-size-buttons button:nth-child(3) { font-size: calc(15px * var(--content-scale, 1)); }
 
@@ -381,13 +382,13 @@ const featureMeta = FEATURE_META
 
 .feature-desc {
   display: block;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #aaa);
 }
 
 .feature-locked {
   display: block;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--danger, #e53935);
 }
 

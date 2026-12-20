@@ -583,6 +583,7 @@
 import { askConfirm } from '../utils/dialogs'
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useConfirm } from '../composables/useConfirm'
 import { groupApi } from '@/api/group.api'
 import { gatewayEnvApi, type OnboardDevice, type ZigbeeDevice, type ZigbeeScannedDevice } from '@/api/gateway-env.api'
 import { gatewayApi } from '@/api/gateway.api'
@@ -1258,11 +1259,15 @@ async function removeZigbee(dev: ZigbeeDevice) {
     // 자동화 룰에서 사용 중(409) → 먼저 룰을 삭제하도록 안내 팝업
     if (e?.response?.status === 409 && Array.isArray(rules) && rules.length > 0) {
       const names = rules.map((r: any) => `• ${r.name}${r.enabled === false ? ' (비활성)' : ''}`).join('\n')
-      window.alert(
-        `"${dev.name}"은(는) 아래 자동제어 규칙에서 사용 중이라 삭제할 수 없습니다.\n` +
-        `먼저 자동 제어 설정에서 아래 규칙을 삭제한 뒤 장치를 삭제하세요.\n\n${names}`,
-      )
-      notif.error('삭제 불가', '자동제어 규칙에서 사용 중입니다. 먼저 해당 규칙을 삭제하세요.')
+      // 브라우저 기본 alert 대신 앱 확인창 — 바로 자동 제어 설정으로 갈 수 있게
+      const go = await useConfirm().confirm({
+        title: '삭제할 수 없습니다',
+        message: `"${dev.name}"은(는) 아래 자동제어 규칙에서 사용 중입니다.\n먼저 규칙을 삭제한 뒤 장치를 삭제하세요.\n\n${names}`,
+        confirmText: '자동 제어 설정으로',
+        cancelText: '닫기',
+        variant: 'warning',
+      })
+      if (go) router.push('/automation')
     } else {
       notif.error('오류', data?.message || '삭제에 실패했습니다.')
     }
@@ -1565,7 +1570,7 @@ onMounted(loadAllDevices)
   border-bottom: 2px solid transparent; margin-bottom: -2px;
 }
 .tab-btn.active { color: #3b82f6; border-bottom-color: #3b82f6; font-weight: 600; }
-.tab-count { background: #3b82f6; color: #fff; border-radius: 10px; padding: 1px 6px; font-size: calc(11px * var(--content-scale, 1)); margin-left: 4px; }
+.tab-count { background: #3b82f6; color: #fff; border-radius: 10px; padding: 1px 6px; font-size: calc(12px * var(--content-scale, 1)); margin-left: 4px; }
 
 .section { display: flex; flex-direction: column; gap: 16px; }
 .section-desc { font-size: calc(13px * var(--content-scale, 1)); color: var(--text-secondary); margin: 0 0 4px; }
@@ -1583,9 +1588,9 @@ onMounted(loadAllDevices)
 .irrigation-name-label { font-size: calc(13px * var(--content-scale, 1)); color: var(--text-secondary); white-space: nowrap; }
 .irrigation-name-value { font-size: calc(15px * var(--content-scale, 1)); font-weight: 600; }
 
-.fixed-channel-badge { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-muted); background: var(--bg-secondary); border-radius: 6px; padding: 2px 8px; display: inline-block; width: fit-content; }
+.fixed-channel-badge { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); background: var(--bg-secondary); border-radius: 6px; padding: 2px 8px; display: inline-block; width: fit-content; }
 
-.timer-badge { font-size: calc(11px * var(--content-scale, 1)); color: #3b82f6; background: rgba(59,130,246,.1); border-radius: 6px; padding: 2px 10px; display: inline-block; width: fit-content; }
+.timer-badge { font-size: calc(12px * var(--content-scale, 1)); color: #3b82f6; background: rgba(59,130,246,.1); border-radius: 6px; padding: 2px 10px; display: inline-block; width: fit-content; }
 
 .device-card {
   background: var(--bg-card);
@@ -1608,12 +1613,12 @@ onMounted(loadAllDevices)
 .card-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 5px; font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary); }
 .card-meta .type-label { font-weight: 700; text-transform: capitalize; white-space: nowrap; }
 .card-meta .meta-sep { color: var(--text-muted); }
-.card-meta .meta-mono { font-family: monospace; color: var(--text-muted); font-size: calc(11px * var(--content-scale, 1)); white-space: nowrap; }
+.card-meta .meta-mono { font-family: monospace; color: var(--text-muted); font-size: calc(12px * var(--content-scale, 1)); white-space: nowrap; }
 .card-meta .meta-online { color: #16a34a; font-weight: 600; white-space: nowrap; }
 .card-meta .meta-offline { color: var(--text-muted); white-space: nowrap; }
 .card-header-clickable { cursor: pointer; user-select: none; }
 .card-header-clickable:hover { background: var(--bg-hover, rgba(0,0,0,.02)); border-radius: 6px; }
-.expand-arrow { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-secondary, #9ca3af); margin-left: 4px; }
+.expand-arrow { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary, #9ca3af); margin-left: 4px; }
 .zb-meta-chip { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary); padding: 2px 8px; background: var(--bg-secondary, #f3f4f6); border-radius: 10px; }
 
 /* 채널 그리드 — GpioRelayManager와 동일 스타일 (onboard 일관성) */
@@ -1647,7 +1652,7 @@ onMounted(loadAllDevices)
   margin-left: 10px;
 }
 .opener-sub-label {
-  font-size: calc(11px * var(--content-scale, 1)); font-weight: 700;
+  font-size: calc(12px * var(--content-scale, 1)); font-weight: 700;
   color: var(--text-secondary, #6b7280);
   min-width: 32px;
 }
@@ -1674,7 +1679,7 @@ onMounted(loadAllDevices)
 }
 .btn-replace:hover { background: rgba(139,92,246,.2); }
 .btn-edit-prominent {
-  font-size: calc(11px * var(--content-scale, 1)) !important;
+  font-size: calc(12px * var(--content-scale, 1)) !important;
   padding: 3px 8px !important;
   border: 1px solid var(--border-color, #d1d5db) !important;
   border-radius: 4px !important;
@@ -1702,14 +1707,14 @@ onMounted(loadAllDevices)
 .ch-num {
   width: 22px; height: 22px; border-radius: 5px; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  font-size: calc(10px * var(--content-scale, 1)); font-weight: 800; border: 1px solid;
+  font-size: calc(12px * var(--content-scale, 1)); font-weight: 800; border: 1px solid;
 }
 .ch-name { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-primary, #333); flex: 1; min-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pin-wrap { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-.pin-label { font-size: calc(10px * var(--content-scale, 1)); color: var(--text-secondary, #6b7280); }
+.pin-label { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary, #6b7280); }
 .pin-select { background: var(--bg-input, #fff); border: 1px solid var(--border-color, #d1d5db); border-radius: 6px; padding: 3px 6px; font-size: calc(12px * var(--content-scale, 1)); color: var(--text-primary, #111); cursor: pointer; min-width: 90px; }
 .pin-select:focus { outline: 2px solid var(--primary, #3b82f6); outline-offset: 1px; }
-.relay-btn { padding: 3px 9px; border-radius: 5px; font-size: calc(11px * var(--content-scale, 1)); font-weight: 700; cursor: pointer; border: 1px solid; transition: all 0.15s; flex-shrink: 0; }
+.relay-btn { padding: 3px 9px; border-radius: 5px; font-size: calc(12px * var(--content-scale, 1)); font-weight: 700; cursor: pointer; border: 1px solid; transition: all 0.15s; flex-shrink: 0; }
 .relay-btn.on { background: #dcfce7; border-color: #86efac; color: #15803d; }
 .relay-btn.on:hover:not(:disabled) { background: #bbf7d0; }
 .relay-btn.off { background: #fee2e2; border-color: #fca5a5; color: #dc2626; }
@@ -1719,7 +1724,7 @@ onMounted(loadAllDevices)
 .toggle-sm .toggle-slider::before { width: 12px; height: 12px; top: 3px; left: 3px; }
 .toggle-sm input:checked + .toggle-slider::before { transform: translateX(14px); }
 .bulk-actions { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 4px; border-top: 1px dashed var(--border-color, #e5e7eb); }
-.btn-bulk { padding: 5px 12px; border-radius: 5px; font-size: calc(11px * var(--content-scale, 1)); background: var(--bg-card, #fff); border: 1px solid var(--border-color, #d1d5db); color: var(--text-secondary, #6b7280); cursor: pointer; }
+.btn-bulk { padding: 5px 12px; border-radius: 5px; font-size: calc(12px * var(--content-scale, 1)); background: var(--bg-card, #fff); border: 1px solid var(--border-color, #d1d5db); color: var(--text-secondary, #6b7280); cursor: pointer; }
 .btn-bulk:hover { background: var(--bg-hover, #f3f4f6); }
 .card-actions {
   display: flex;
@@ -1800,7 +1805,7 @@ onMounted(loadAllDevices)
 
 /* Zigbee */
 .device-meta { display: flex; gap: 6px; flex-wrap: wrap; }
-.meta-tag { font-size: calc(11px * var(--content-scale, 1)); padding: 2px 8px; border-radius: 8px; background: var(--bg-secondary); color: var(--text-secondary); }
+.meta-tag { font-size: calc(12px * var(--content-scale, 1)); padding: 2px 8px; border-radius: 8px; background: var(--bg-secondary); color: var(--text-secondary); }
 .meta-tag.mono { font-family: monospace; }
 .meta-tag.online { background: rgba(34,197,94,.15); color: #16a34a; }
 .meta-tag.offline { background: var(--bg-secondary); color: var(--text-muted); }
@@ -1891,7 +1896,7 @@ onMounted(loadAllDevices)
 .scan-item-done { background: var(--bg-secondary); opacity: 0.7; }
 .scan-item-header { display: flex; justify-content: space-between; align-items: flex-start; }
 .scan-name { font-size: calc(14px * var(--content-scale, 1)); font-weight: 600; color: var(--text-primary); }
-.scan-meta { font-size: calc(11px * var(--content-scale, 1)); font-family: monospace; color: var(--text-muted); }
+.scan-meta { font-size: calc(12px * var(--content-scale, 1)); font-family: monospace; color: var(--text-muted); }
 .scan-field { display: flex; align-items: center; gap: 8px; }
 .scan-field-label { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary); width: 60px; flex-shrink: 0; }
 .scan-name-input {
@@ -1943,7 +1948,7 @@ onMounted(loadAllDevices)
 }
 .detected-hint-inline {
   display: block;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: #6b7280;
   margin-top: 3px;
   font-weight: normal;
@@ -1965,7 +1970,7 @@ onMounted(loadAllDevices)
 .dtype-toggle-sm { gap: 4px; }
 .dtype-toggle-sm .dtype-btn { padding: 4px 10px; font-size: calc(12px * var(--content-scale, 1)); }
 .controller-hint {
-  font-size: calc(11px * var(--content-scale, 1)); color: var(--text-secondary, #6b7280);
+  font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary, #6b7280);
   padding: 4px 0 0;
 }
 
@@ -2070,19 +2075,19 @@ onMounted(loadAllDevices)
 }
 .right-row { flex-direction: row-reverse; }
 .pin-label-left {
-  font-size: calc(11px * var(--content-scale, 1)); color: var(--text-secondary);
+  font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary);
   text-align: right; width: 110px; white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis;
 }
 .pin-label-right {
-  font-size: calc(11px * var(--content-scale, 1)); color: var(--text-secondary);
+  font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary);
   text-align: left; width: 110px; white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis;
 }
 .pin-circle {
   width: 26px; height: 26px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: calc(10px * var(--content-scale, 1)); font-weight: 700; flex-shrink: 0;
+  font-size: calc(12px * var(--content-scale, 1)); font-weight: 700; flex-shrink: 0;
 }
 .pin-circle.gpio    { background: #3b82f6; color: #fff; }
 .pin-circle.power   { background: #ef4444; color: #fff; }
@@ -2096,7 +2101,7 @@ onMounted(loadAllDevices)
 }
 .legend-item { display: flex; align-items: center; gap: 5px; }
 .legend-item .pin-circle {
-  width: 16px; height: 16px; font-size: calc(10px * var(--content-scale, 1));
+  width: 16px; height: 16px; font-size: calc(12px * var(--content-scale, 1));
 }
 
 @media (max-width: 768px) {
@@ -2121,7 +2126,7 @@ onMounted(loadAllDevices)
 .disabled-sensor-row + .disabled-sensor-row { border-top: 1px solid var(--border-color, #eee); }
 .ds-icon { font-size: calc(16px * var(--content-scale, 1)); opacity: 0.7; }
 .ds-name { font-size: calc(13px * var(--content-scale, 1)); color: var(--text-primary, #333); flex-shrink: 0; }
-.ds-fname { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-secondary, #9ca3af); font-family: monospace; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-fname { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary, #9ca3af); font-family: monospace; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* 장치 설정 탭 */
 .zone-managed-banner {
@@ -2145,7 +2150,7 @@ onMounted(loadAllDevices)
   border-radius: 12px; padding: 16px 18px; margin-bottom: 14px;
 }
 .settings-card-title { font-size: calc(14px * var(--content-scale, 1)); font-weight: 700; color: var(--text-primary, #111); margin-bottom: 12px; }
-.settings-sub { font-size: calc(11px * var(--content-scale, 1)); font-weight: 500; color: var(--text-secondary, #9ca3af); margin-left: 6px; }
+.settings-sub { font-size: calc(12px * var(--content-scale, 1)); font-weight: 500; color: var(--text-secondary, #9ca3af); margin-left: 6px; }
 .settings-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .settings-label { font-size: calc(13px * var(--content-scale, 1)); color: var(--text-secondary, #6b7280); width: 72px; flex-shrink: 0; }
 .settings-input {
@@ -2155,7 +2160,7 @@ onMounted(loadAllDevices)
 }
 .settings-input:focus { outline: 2px solid var(--primary, #3b82f6); outline-offset: 1px; border-color: transparent; }
 .settings-unit { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary, #6b7280); }
-.settings-hint { font-size: calc(11px * var(--content-scale, 1)); line-height: 1.5; color: var(--text-secondary, #9ca3af); margin: 6px 0 0; }
+.settings-hint { font-size: calc(12px * var(--content-scale, 1)); line-height: 1.5; color: var(--text-secondary, #9ca3af); margin: 6px 0 0; }
 .settings-actions { display: flex; justify-content: flex-end; padding-top: 4px; }
 .text-on { font-size: calc(12px * var(--content-scale, 1)); font-weight: 600; color: #16a34a; }
 .text-off { font-size: calc(12px * var(--content-scale, 1)); font-weight: 600; color: #d97706; }

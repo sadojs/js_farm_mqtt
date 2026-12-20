@@ -212,7 +212,7 @@ onMounted(() => {
 .status-row-right { width: 100px; display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
 
 .badge-auto {
-  display: inline-block; font-size: calc(11px * var(--content-scale, 1)); font-weight: 600;
+  display: inline-block; font-size: calc(12px * var(--content-scale, 1)); font-weight: 600;
   padding: 2px 8px; border-radius: 4px;
 }
 .badge-auto.on { background: #e8f5e9; color: #2e7d32; }
@@ -223,7 +223,7 @@ onMounted(() => {
 .status-row-value.on { background: var(--accent-bg); color: var(--accent); }
 .status-row-value.off { background: var(--bg-badge); color: var(--text-muted); }
 .badge-running {
-  font-size: calc(11px * var(--content-scale, 1)); font-weight: 600; padding: 2px 8px;
+  font-size: calc(12px * var(--content-scale, 1)); font-weight: 600; padding: 2px 8px;
   border-radius: 4px; background: #e3f2fd; color: #1565c0;
 }
 

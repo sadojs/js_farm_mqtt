@@ -203,7 +203,7 @@ function inspectCount(zoneId: string): number {
 .zone-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .zone-name { font-size: calc(14px * var(--content-scale, 1)); font-weight: 700; color: var(--text-primary); }
 .inspect-badge {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   color: var(--danger-badge-text);
   background: var(--danger-badge-bg);
@@ -211,7 +211,7 @@ function inspectCount(zoneId: string): number {
   padding: 1px 8px;
   white-space: nowrap;
 }
-.zone-sub { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-muted); margin-top: 2px; }
+.zone-sub { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); margin-top: 2px; }
 
 .data-cell {
   padding: 8px 6px;
@@ -240,7 +240,7 @@ function inspectCount(zoneId: string): number {
   border: 1px dashed #cbd5e1;
 }
 .cell-days { font-size: calc(19px * var(--content-scale, 1)); font-weight: 800; white-space: nowrap; }
-.cell-sub { font-size: calc(11.5px * var(--content-scale, 1)); font-weight: 500; margin-top: 1px; white-space: nowrap; }
+.cell-sub { font-size: calc(12px * var(--content-scale, 1)); font-weight: 500; margin-top: 1px; white-space: nowrap; }
 
 .hint {
   font-size: calc(12px * var(--content-scale, 1));
@@ -258,6 +258,6 @@ function inspectCount(zoneId: string): number {
   .data-cell { padding: 6px 4px; }
   .cell-chip { width: 80px; height: 50px; }
   .cell-days { font-size: calc(17px * var(--content-scale, 1)); }
-  .cell-sub { font-size: calc(11px * var(--content-scale, 1)); }
+  .cell-sub { font-size: calc(12px * var(--content-scale, 1)); }
 }
 </style>

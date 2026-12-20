@@ -231,7 +231,7 @@ function sourceNote(source: string) {
 }
 
 .confidence-badge {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 10px;
@@ -242,12 +242,12 @@ function sourceNote(source: string) {
 .confidence-badge.low    { background: #f3e5f5; color: #6a1b9a; }
 
 .days-elapsed {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #888);
 }
 
 .method-badge {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #aaa);
   margin-left: auto;
 }
@@ -282,7 +282,7 @@ function sourceNote(source: string) {
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 600;
   color: var(--text-secondary, #666);
   margin-bottom: 4px;
@@ -302,13 +302,13 @@ function sourceNote(source: string) {
 }
 
 .card-daily {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: #2e7d32;
   font-weight: 500;
 }
 
 .card-source {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: #1565c0;
   font-weight: 500;
 }
@@ -317,7 +317,7 @@ function sourceNote(source: string) {
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   margin-top: 2px;
 }
 
@@ -331,7 +331,7 @@ function sourceNote(source: string) {
 }
 
 .forecast-title {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 600;
   color: var(--text-secondary, #888);
   text-transform: uppercase;
@@ -372,13 +372,13 @@ function sourceNote(source: string) {
 .bar-fill.forecast { background: #90caf9; }
 
 .bar-val {
-  font-size: calc(9px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #aaa);
   line-height: 1;
 }
 
 .bar-label {
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #888);
   white-space: nowrap;
 }
@@ -387,7 +387,7 @@ function sourceNote(source: string) {
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #999);
   margin-top: 6px;
 }
@@ -402,7 +402,7 @@ function sourceNote(source: string) {
 .legend-dot.forecast { background: #90caf9; }
 
 .prediction-note {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #aaa);
   margin: 0;
   text-align: center;

@@ -280,7 +280,7 @@ const recommendations = computed(() => {
 }
 
 .metric-unit {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 500;
   color: var(--text-muted);
   margin-left: 2px;
@@ -290,7 +290,7 @@ const recommendations = computed(() => {
   display: inline-block;
   padding: 1px 8px;
   border-radius: 10px;
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   width: fit-content;
   margin-top: 2px;
@@ -324,7 +324,7 @@ const recommendations = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(9px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   margin-top: 2px;
 }

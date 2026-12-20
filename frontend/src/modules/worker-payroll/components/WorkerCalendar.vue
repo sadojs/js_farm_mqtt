@@ -302,7 +302,7 @@ defineExpose({ reload })
 .settle-badge {
   background: var(--accent-bg);
   color: var(--accent);
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   border-radius: 6px;
   padding: 1px 6px;
@@ -311,7 +311,7 @@ defineExpose({ reload })
 .cell.terminated { background: var(--bg-hover); opacity: 0.55; cursor: default; }
 .terminated-label {
   display: flex; align-items: center; justify-content: center;
-  font-size: calc(11px * var(--content-scale, 1)); color: var(--text-muted); font-weight: 600;
+  font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); font-weight: 600;
 }
 .holiday-cell {
   flex: 1;
@@ -331,7 +331,7 @@ defineExpose({ reload })
   border-radius: 6px;
   padding: 3px 10px;
   cursor: pointer;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 600;
 }
 .work-btn:hover { background: var(--accent); color: #fff; }
@@ -358,12 +358,12 @@ defineExpose({ reload })
   min-width: 0;
   min-height: 28px;
 }
-.day-actions .holiday-btn { flex: 1 1 100%; font-size: calc(11px * var(--content-scale, 1)); }
+.day-actions .holiday-btn { flex: 1 1 100%; font-size: calc(12px * var(--content-scale, 1)); }
 .day-actions button:hover { background: var(--bg-hover); }
 .advance-chip {
   background: var(--sensor-bg);
   color: var(--sensor-accent);
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   border-radius: 6px;
   padding: 1px 6px;
@@ -377,14 +377,14 @@ defineExpose({ reload })
   /* 모바일: 세로로 쌓지 않고 한 줄(3열) 컴팩트하게 — 세로 공간 절약 */
   .kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .kpi { padding: 8px 10px; }
-  .kpi-label { font-size: calc(11px * var(--content-scale, 1)); }
+  .kpi-label { font-size: calc(12px * var(--content-scale, 1)); }
   .kpi-value { font-size: calc(17px * var(--content-scale, 1)); }
-  .kpi-value small { font-size: calc(11px * var(--content-scale, 1)); }
+  .kpi-value small { font-size: calc(12px * var(--content-scale, 1)); }
   .kpi-value.money { font-size: calc(13px * var(--content-scale, 1)); }
   .cell { min-height: 72px; padding: 4px; }
-  .day-num { font-size: calc(11px * var(--content-scale, 1)); }
+  .day-num { font-size: calc(12px * var(--content-scale, 1)); }
   .day-num.with-month { padding: 1px 4px; }
-  .settle-badge { font-size: calc(9px * var(--content-scale, 1)); padding: 1px 4px; }
+  .settle-badge { font-size: calc(12px * var(--content-scale, 1)); padding: 1px 4px; }
   .hours-chip { font-size: calc(13px * var(--content-scale, 1)); padding: 2px 6px; }
 }
 </style>

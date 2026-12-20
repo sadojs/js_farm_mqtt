@@ -337,9 +337,9 @@ onMounted(() => { if (props.visible) loadPreview() })
 .impact-title { font-size: calc(13px * var(--content-scale, 1)); font-weight: 700; color: #15803d; margin-bottom: 8px; }
 .impact-grid { display: flex; flex-wrap: wrap; gap: 10px; }
 .impact-item { display: flex; flex-direction: column; min-width: 120px; }
-.impact-label { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-secondary); }
+.impact-label { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary); }
 .impact-value { font-size: calc(14px * var(--content-scale, 1)); font-weight: 600; color: var(--text-primary); }
-.impact-detail { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-secondary); margin-top: 2px; }
+.impact-detail { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary); margin-top: 2px; }
 
 .compat-panel { background: rgba(59,130,246,.08); border-color: rgba(59,130,246,.3); }
 .compat-title { font-size: calc(13px * var(--content-scale, 1)); font-weight: 700; color: #1e40af; margin-bottom: 6px; }
@@ -380,7 +380,7 @@ onMounted(() => { if (props.visible) loadPreview() })
 }
 .candidate-row:hover { background: rgba(59,130,246,.05); }
 .cand-ieee { font-size: calc(13px * var(--content-scale, 1)); font-family: monospace; }
-.cand-meta { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-secondary); }
+.cand-meta { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary); }
 
 .modal-actions {
   display: flex; gap: 8px; justify-content: flex-end;

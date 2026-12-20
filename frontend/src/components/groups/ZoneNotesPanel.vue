@@ -260,7 +260,7 @@ async function onDelete() {
   font-size: calc(12px * var(--content-scale, 1)); font-weight: 700; border-radius: 999px; padding: 2px 10px;
 }
 .zn-text { margin: 0; color: var(--text-primary); font-size: calc(14px * var(--content-scale, 1)); line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
-.zn-meta { margin: 0; font-size: calc(11.5px * var(--content-scale, 1)); color: var(--text-muted); }
+.zn-meta { margin: 0; font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); }
 .zn-pin { margin-right: 6px; color: var(--warning-text); font-weight: 700; }
 
 .zn-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }

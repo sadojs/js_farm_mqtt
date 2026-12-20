@@ -171,6 +171,8 @@ const iconMap: Record<string, string> = {
     left: 16px;
     right: 16px;
     max-width: none;
+    /* 하단 탭바(56px) 위에 띄운다 — 탭을 가리지 않게 */
+    bottom: calc(56px + 16px + env(safe-area-inset-bottom, 0px));
   }
 }
 </style>

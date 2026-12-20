@@ -272,7 +272,7 @@ function selectOther(deviceId: string) {
   font-variant-numeric: tabular-nums;
 }
 .multi-badge {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   color: #1976d2;
   background: rgba(25, 118, 210, 0.12);
@@ -362,7 +362,7 @@ function selectOther(deviceId: string) {
 /* 온라인/오프라인 배지 — Groups.vue와 동일 톤 */
 .status-badge {
   display: inline-flex; align-items: center; gap: 5px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   color: var(--text-muted);
   padding: 1px 8px 1px 6px;

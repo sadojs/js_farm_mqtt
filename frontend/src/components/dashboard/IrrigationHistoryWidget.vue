@@ -6,7 +6,7 @@
     </div>
 
     <div v-if="irrigationLogs.length > 0" class="recent-logs">
-      <div v-for="log in irrigationLogs" :key="log.id" class="log-entry">
+      <div v-for="log in shownLogs" :key="log.id" class="log-entry">
         <div class="log-main">
           <span class="log-status" :class="getLogStatusClass(log)">
             {{ getLogTypeLabel(log) }}
@@ -25,17 +25,24 @@
         </div>
       </div>
     </div>
-    <div v-else class="empty-text">최근 관주 실행 이력이 없습니다</div>
+    <button v-if="irrigationLogs.length > COLLAPSED" type="button" class="btn-more" @click="expanded = !expanded">
+      {{ expanded ? '접기' : `더 보기 (${irrigationLogs.length - COLLAPSED}건)` }}
+    </button>
+    <div v-if="irrigationLogs.length === 0" class="empty-text">최근 관주 실행 이력이 없습니다</div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { automationLogApi } from '../../api/automation-log.api'
 import type { AutomationLogEntry, AutomationLogStats } from '../../api/automation-log.api'
 
 const stats = ref<AutomationLogStats>({ todayCount: 0, successRate: 0, mostActiveRule: null })
 const irrigationLogs = ref<AutomationLogEntry[]>([])
+// 대시보드가 너무 길어지지 않게 최근 4건만 먼저 보여 준다
+const COLLAPSED = 4
+const expanded = ref(false)
+const shownLogs = computed(() => (expanded.value ? irrigationLogs.value : irrigationLogs.value.slice(0, COLLAPSED)))
 
 function getLogTypeLabel(log: AutomationLogEntry): string {
   const t = log.conditionsMet?.type
@@ -98,6 +105,11 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+.btn-more {
+  display: block; width: 100%; margin-top: 8px; min-height: 44px;
+  border: 1px dashed var(--border-color); border-radius: 10px; background: none;
+  color: var(--text-secondary); font: inherit; font-size: calc(14px * var(--content-scale, 1)); font-weight: 600; cursor: pointer;
+}
 .irrigation-history-card {
   background: var(--bg-card);
   border-radius: 16px;

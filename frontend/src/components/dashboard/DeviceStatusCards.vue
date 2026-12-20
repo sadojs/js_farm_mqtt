@@ -13,7 +13,7 @@
         <div class="detail-list">
           <div v-if="actuatorDevices.length === 0" class="detail-empty">
             등록된 장치가 없습니다
-            <router-link to="/gateways" class="empty-inline-link">설정하기</router-link>
+            <router-link v-if="!authStore.isFarmUser" to="/gateways" class="empty-inline-link">설정하기</router-link>
           </div>
           <div
             v-for="device in actuatorDevices"
@@ -64,7 +64,7 @@
         <div class="detail-list">
           <div v-if="sensorDevices.length === 0" class="detail-empty">
             등록된 측정기가 없습니다
-            <router-link to="/gateways" class="empty-inline-link">설정하기</router-link>
+            <router-link v-if="!authStore.isFarmUser" to="/gateways" class="empty-inline-link">설정하기</router-link>
           </div>
           <div
             v-for="device in sensorDevices"
@@ -141,6 +141,7 @@ import { ageLabel, isStale } from '../../utils/dataAge'
 import { useDeviceStore } from '../../stores/device.store'
 import { useGroupStore } from '../../stores/group.store'
 import { useAutomationStore } from '../../stores/automation.store'
+import { useAuthStore } from '../../stores/auth.store'
 import type { Device } from '../../types/device.types'
 import { deviceApi } from '../../api/device.api'
 import EquipmentIcon from '../common/EquipmentIcon.vue'
@@ -148,6 +149,7 @@ import EquipmentIcon from '../common/EquipmentIcon.vue'
 const deviceStore = useDeviceStore()
 const groupStore = useGroupStore()
 const automationStore = useAutomationStore()
+const authStore = useAuthStore()
 
 // "n분 전" 표시를 30초마다 다시 계산
 const now = ref(Date.now())
@@ -472,7 +474,7 @@ onMounted(async () => {
   border-radius: 6px;
   background: rgba(245,158,11,.12);
   color: #b45309;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   white-space: nowrap;
   margin-left: 4px;
@@ -507,7 +509,7 @@ onMounted(async () => {
 
 .rain-toggle-icon { font-size: calc(18px * var(--content-scale, 1)); line-height: 1; }
 .rain-toggle-text { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
-.rain-toggle-label { font-size: calc(11px * var(--content-scale, 1)); opacity: 0.8; font-weight: 500; }
+.rain-toggle-label { font-size: calc(12px * var(--content-scale, 1)); opacity: 0.8; font-weight: 500; }
 .rain-toggle-state { font-size: calc(13px * var(--content-scale, 1)); font-weight: 700; }
 
 /* iOS-like 슬라이드 스위치 인디케이터 */

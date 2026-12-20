@@ -141,7 +141,7 @@ function tint(hex?: string | null) {
 
 .tag {
   display: inline-flex; align-items: center;
-  padding: 1px 6px; border-radius: 999px; font-size: calc(11px * var(--content-scale, 1)); font-weight: 600;
+  padding: 1px 6px; border-radius: 999px; font-size: calc(12px * var(--content-scale, 1)); font-weight: 600;
 }
 .time-tag { background: var(--accent-bg); color: var(--accent); }
 .bee-tag { background: rgba(251, 192, 45, 0.18); color: #c08400; }

@@ -142,14 +142,14 @@ async function start() {
 .prot-check input { width: 18px; height: 18px; }
 .prot-check.disabled { color: var(--text-muted); cursor: not-allowed; opacity: 0.55; }
 .prot-check.disabled input { cursor: not-allowed; }
-.prot-none { font-style: normal; font-size: calc(11px * var(--content-scale, 1)); color: var(--text-muted); }
+.prot-none { font-style: normal; font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); }
 .prot-warn { font-size: calc(12px * var(--content-scale, 1)); color: var(--danger, #e53935); margin: 4px 0 0; }
 .prot-presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .prot-presets button { padding: 8px 14px; border: 1px solid var(--border-input); border-radius: 8px; background: var(--bg-secondary); color: var(--text-secondary); cursor: pointer; font-size: calc(13px * var(--content-scale, 1)); min-height: 0; }
 .prot-presets button.active { background: var(--accent, #2e7d32); color: #fff; border-color: var(--accent, #2e7d32); }
 .prot-custom { margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: calc(13px * var(--content-scale, 1)); color: var(--text-secondary); }
 .prot-custom input { width: 90px; padding: 8px 10px; border: 1px solid var(--border-input); border-radius: 8px; font-size: calc(14px * var(--content-scale, 1)); background: var(--bg-secondary); color: var(--text-primary); }
-.prot-hint { color: var(--text-muted); font-size: calc(11px * var(--content-scale, 1)); }
+.prot-hint { color: var(--text-muted); font-size: calc(12px * var(--content-scale, 1)); }
 .prot-footer { display: flex; gap: 10px; justify-content: flex-end; padding: 14px 20px 20px; }
 .prot-btn-cancel { padding: 10px 16px; border: 1px solid var(--border-input); border-radius: 8px; background: var(--bg-secondary); color: var(--text-secondary); cursor: pointer; font-size: calc(14px * var(--content-scale, 1)); min-height: 0; }
 .prot-btn-go { padding: 10px 18px; border: none; border-radius: 8px; background: #d97706; color: #fff; font-weight: 700; cursor: pointer; font-size: calc(14px * var(--content-scale, 1)); min-height: 0; }

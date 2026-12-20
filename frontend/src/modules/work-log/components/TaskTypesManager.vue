@@ -101,12 +101,12 @@ defineEmits<{
 }
 .type-info { min-width: 0; }
 .type-label { font-size: calc(14px * var(--content-scale, 1)); font-weight: 700; color: var(--text-primary); }
-.type-sub { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-muted); margin-top: 2px; display: flex; align-items: center; gap: 6px; }
+.type-sub { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); margin-top: 2px; display: flex; align-items: center; gap: 6px; }
 .hidden-badge {
   padding: 1px 6px;
   background: var(--bg-badge);
   border-radius: 999px;
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-muted);
 }
 

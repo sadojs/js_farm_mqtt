@@ -223,7 +223,7 @@ function daysUntil(targetGdd: number): number {
 
 .tl-gdd-label {
   display: block;
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #888);
 }
 
@@ -267,7 +267,7 @@ function daysUntil(targetGdd: number): number {
 .tl-bar-labels {
   display: flex;
   justify-content: space-between;
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #aaa);
 }
 
@@ -337,7 +337,7 @@ function daysUntil(targetGdd: number): number {
 }
 
 .tl-event-gdd {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #888);
   margin-bottom: 2px;
 }
@@ -365,7 +365,7 @@ function daysUntil(targetGdd: number): number {
   background: rgba(255, 152, 0, 0.12);
   color: #e65100;
   border-radius: 10px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 500;
 }
 
@@ -375,7 +375,7 @@ function daysUntil(targetGdd: number): number {
 }
 
 .days-hint {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: #9e9e9e;
   margin-left: 4px;
 }

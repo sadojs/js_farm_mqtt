@@ -109,11 +109,11 @@ onMounted(async () => {
 }
 
 .source-badge {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
 }
 
 .backfill-badge {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 600;
   color: var(--warning-text, #92400e);
   background: var(--warning-bg, #fef3c7);
@@ -160,12 +160,12 @@ onMounted(async () => {
 }
 
 .progress-text {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #666);
 }
 
 .daily-avg {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #888);
   margin-bottom: 10px;
 }
@@ -193,7 +193,7 @@ onMounted(async () => {
   padding: 6px 10px;
   border-radius: 8px;
   margin-bottom: 10px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   flex-wrap: wrap;
 }
 
@@ -222,7 +222,7 @@ onMounted(async () => {
   border-radius: 8px;
   border: 1px solid currentColor;
   background: none;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   cursor: pointer;
   color: inherit;
   white-space: nowrap;

@@ -192,7 +192,7 @@ const fertWarnings = computed<string[]>(() => {
   white-space: nowrap;
 }
 .valve-row .field { display: flex; flex-direction: column; gap: 4px; }
-.valve-row .field label { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-secondary, #888); }
+.valve-row .field label { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary, #888); }
 .num-unit { display: flex; align-items: center; gap: 4px; }
 .num-unit input {
   width: 60px; padding: 6px 8px;

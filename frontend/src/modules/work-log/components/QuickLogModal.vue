@@ -191,7 +191,7 @@ async function save() {
   font-size: calc(22px * var(--content-scale, 1));
 }
 .task-name { font-size: calc(13px * var(--content-scale, 1)); font-weight: 700; color: var(--text-primary); }
-.task-last { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-muted); }
+.task-last { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); }
 
 .form-input {
   width: 100%; padding: 10px 12px;

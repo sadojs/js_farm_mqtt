@@ -81,7 +81,7 @@ const scheduleByMonth = computed(() => {
 }
 .card h3 { margin: 0 0 12px 0; font-size: calc(16px * var(--content-scale, 1)); display: flex; align-items: center; gap: 8px; }
 .backup-badge {
-  font-size: calc(11px * var(--content-scale, 1)); font-weight: 700; color: var(--warning-text, #b45309);
+  font-size: calc(12px * var(--content-scale, 1)); font-weight: 700; color: var(--warning-text, #b45309);
   background: var(--warning-bg, #fff8ec); border: 1px solid var(--warning-border, #fde3b0);
   border-radius: 6px; padding: 2px 8px;
 }

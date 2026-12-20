@@ -937,7 +937,7 @@ void openNewGatewayModal
 }
 .section-title {
   padding: 6px 10px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -1020,7 +1020,7 @@ void openNewGatewayModal
   text-overflow: ellipsis;
 }
 .row-username {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -1114,7 +1114,7 @@ void openNewGatewayModal
   align-items: center;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   border: 1px solid transparent;
 }
@@ -1140,7 +1140,7 @@ void openNewGatewayModal
   gap: 5px;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 600;
   border: 1px solid transparent;
 }
@@ -1162,7 +1162,7 @@ void openNewGatewayModal
 }
 .status-pill.compact {
   padding: 2px 8px;
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
 }
 
 .detail-actions {
@@ -1217,7 +1217,7 @@ void openNewGatewayModal
   border-radius: 10px;
 }
 .field-label {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -1332,7 +1332,7 @@ void openNewGatewayModal
   text-overflow: ellipsis;
 }
 .child-username {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-muted);
 }
 
@@ -1385,11 +1385,11 @@ void openNewGatewayModal
   color: var(--text-secondary);
 }
 .gw-location {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-muted);
 }
 .gw-last-seen {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }

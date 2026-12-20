@@ -324,7 +324,7 @@ async function onCloseAttempt() {
 }
 .toggle-wrap input:checked + .track .thumb { left: 22px; }
 .toggle-label {
-  font-size: calc(11px * var(--content-scale, 1)); font-weight: 700;
+  font-size: calc(12px * var(--content-scale, 1)); font-weight: 700;
   color: var(--text-muted);
 }
 

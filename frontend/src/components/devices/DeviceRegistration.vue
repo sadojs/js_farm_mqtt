@@ -1178,7 +1178,7 @@ const closeModal = () => {
 }
 
 .type-badge {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 10px;
@@ -1207,7 +1207,7 @@ const closeModal = () => {
 }
 
 .device-name-id {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-muted);
   margin: 4px 0 0 0;
 }
@@ -1383,7 +1383,7 @@ const closeModal = () => {
 }
 
 .wizard-option-hint {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-muted);
 }
 
@@ -1499,7 +1499,7 @@ const closeModal = () => {
   }
   .type-btn {
     padding: 4px 8px;
-    font-size: calc(11px * var(--content-scale, 1));
+    font-size: calc(12px * var(--content-scale, 1));
   }
   .equipment-select {
     padding: 4px 6px;

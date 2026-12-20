@@ -234,7 +234,7 @@ async function onApplyServerIp() {
 .sys-card:not(.sys-card--collapsed) .sys-card__header { border-bottom-color: var(--color-border, #e2e8f0); }
 .sys-card__title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .sys-card__name { color: var(--color-text-secondary, #64748b); font-size: calc(13px * var(--content-scale, 1)); }
-.sys-card__status { padding: 2px 8px; border-radius: 4px; font-size: calc(11px * var(--content-scale, 1)); }
+.sys-card__status { padding: 2px 8px; border-radius: 4px; font-size: calc(12px * var(--content-scale, 1)); }
 .sys-card__status.status-online   { background: #c6f6d5; color: #22543d; }
 .sys-card__status.status-offline  { background: #fed7d7; color: #742a2a; }
 .sys-card__toggle {
@@ -248,7 +248,7 @@ async function onApplyServerIp() {
 .sys-row--admin { background: rgba(254, 215, 215, 0.15); margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
 .sys-row__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .sys-row__head h4 { margin: 0; font-size: calc(14px * var(--content-scale, 1)); }
-.admin-tag { color: #c53030; font-size: calc(10px * var(--content-scale, 1)); font-weight: 700; margin-left: 6px; }
+.admin-tag { color: #c53030; font-size: calc(12px * var(--content-scale, 1)); font-weight: 700; margin-left: 6px; }
 .sys-row__form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .sys-row__form--wifi input[type="text"] { min-width: 160px; }
 .sys-row__form input {
@@ -268,7 +268,7 @@ async function onApplyServerIp() {
 .warning code { background: rgba(0,0,0,0.05); padding: 1px 4px; border-radius: 2px; }
 .detail { font-size: calc(12px * var(--content-scale, 1)); color: var(--color-text-secondary, #64748b); margin: 6px 0 0; }
 .detail-info { font-size: calc(12px * var(--content-scale, 1)); color: var(--color-text-secondary, #64748b); margin: 6px 0 0; font-style: italic; }
-.sub-label { font-size: calc(11px * var(--content-scale, 1)); color: var(--color-text-secondary, #64748b); font-weight: 400; margin-left: 4px; }
+.sub-label { font-size: calc(12px * var(--content-scale, 1)); color: var(--color-text-secondary, #64748b); font-weight: 400; margin-left: 4px; }
 .btn-link {
   background: transparent; border: none; color: var(--color-text-secondary, #64748b);
   cursor: pointer; font-size: calc(12px * var(--content-scale, 1)); padding: 6px 0; margin-top: 4px;

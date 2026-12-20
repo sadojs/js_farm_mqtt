@@ -228,7 +228,7 @@ onMounted(async () => {
   }
 
   .summary-label { white-space: nowrap; font-size: calc(14px * var(--content-scale, 1)); }
-  .summary-sublabel { font-size: calc(11px * var(--content-scale, 1)); }
+  .summary-sublabel { font-size: calc(12px * var(--content-scale, 1)); }
   .summary-number { font-size: calc(22px * var(--content-scale, 1)); }
   .summary-arrow { font-size: calc(16px * var(--content-scale, 1)); }
 }

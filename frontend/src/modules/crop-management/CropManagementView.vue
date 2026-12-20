@@ -403,7 +403,7 @@ function onOffsetApplied(payload: { offset: number; source: string; borrowedGrou
 }
 
 .seedling-tag {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   padding: 2px 8px;
   background: #e8f5e9;
   color: #2e7d32;

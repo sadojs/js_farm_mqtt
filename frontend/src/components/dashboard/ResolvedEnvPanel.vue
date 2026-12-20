@@ -156,7 +156,7 @@ function formatValue(item: ResolvedValue): string {
 }
 
 .env-source {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-muted);
   text-align: right;
   flex-shrink: 0;

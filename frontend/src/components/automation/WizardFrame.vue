@@ -162,7 +162,7 @@ onBeforeUnmount(() => {
   border-radius: 999px;
   background: rgba(245, 158, 11, 0.14);
   color: #b45309;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;

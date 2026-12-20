@@ -179,6 +179,7 @@ async function reopen() {
 </script>
 
 <style scoped>
+.sum-val { white-space: nowrap; }
 .season-header {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
@@ -254,6 +255,7 @@ async function reopen() {
 }
 .unsettled ul { margin: 6px 0 0 18px; display: flex; flex-direction: column; gap: 2px; }
 @media (max-width: 768px) {
-  .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* 글자를 키우면 칸이 자동으로 1열로 — 금액이 중간에서 끊기지 않게 */
+  .summary { grid-template-columns: repeat(auto-fit, minmax(calc(140px * var(--content-scale, 1)), 1fr)); }
 }
 </style>

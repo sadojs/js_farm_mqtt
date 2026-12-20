@@ -236,7 +236,7 @@ function formatDate(dateStr: string) {
 }
 
 .tab-group {
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #aaa);
   line-height: 1;
 }
@@ -262,7 +262,7 @@ function formatDate(dateStr: string) {
 }
 
 .group-chip {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #666);
 }
 
@@ -272,7 +272,7 @@ function formatDate(dateStr: string) {
 }
 
 .source-badge {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
 }
 
 /* ── 간이 타임라인 바 ── */
@@ -338,7 +338,7 @@ function formatDate(dateStr: string) {
 .mini-bar-labels {
   display: flex;
   justify-content: space-between;
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #aaa);
 }
 
@@ -407,12 +407,12 @@ function formatDate(dateStr: string) {
 }
 
 .ev-gdd {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #888);
 }
 
 .ev-date {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 600;
   color: var(--primary-color, #4caf50);
 }
@@ -422,7 +422,7 @@ function formatDate(dateStr: string) {
 }
 
 .schedule-note {
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #aaa);
   margin: 0 0 10px;
   line-height: 1.4;

@@ -33,8 +33,8 @@
             <template v-else-if="log.conditionsMet?.type === 'relay'">
               <span v-for="name in (log.actionsExecuted?.deviceNames || [])" :key="name" class="chip device">{{ name }}</span>
               <span v-if="log.conditionsMet?.equipmentType" class="chip">{{ formatEquipment(log.conditionsMet.equipmentType) }}</span>
-              <span v-if="log.conditionsMet?.field" class="chip">{{ log.conditionsMet.field }}</span>
-              <span class="chip">{{ log.conditionsMet?.relayOnMinutes }}분 ON / {{ log.conditionsMet?.relayOffMinutes }}분 OFF</span>
+              <span v-if="log.conditionsMet?.field" class="chip">{{ fieldLabel(log.conditionsMet.field) }}</span>
+              <span v-if="log.conditionsMet?.relayOnMinutes && log.conditionsMet?.relayOffMinutes" class="chip">{{ log.conditionsMet.relayOnMinutes }}분 동작 / {{ log.conditionsMet.relayOffMinutes }}분 대기</span>
             </template>
             <template v-else>
               <span v-for="name in (log.actionsExecuted?.deviceNames || [])" :key="name" class="chip device">{{ name }}</span>
@@ -83,6 +83,15 @@
 import { ref, onMounted } from 'vue'
 import { automationLogApi, type AutomationLogEntry } from '../api/automation-log.api'
 import { activityLogApi, type ActivityLogEntry } from '../api/activity-log.api'
+
+// 로그의 조건 이름(내부 영어) → 한국어
+const FIELD_LABEL_KO: Record<string, string> = {
+  temperature: '온도', humidity: '습도', time: '시간', hour: '시간',
+  internal_temp: '내부 온도', internal_humidity: '내부 습도', external_temp: '외부 온도', external_humidity: '외부 습도',
+  soil_moisture: '토양 수분', co2: 'CO2', rainfall: '비', illuminance_lux: '밝기',
+}
+function fieldLabel(f: string) { return FIELD_LABEL_KO[f] ?? f }
+
 
 const tab = ref<'execution' | 'activity'>('execution')
 
@@ -289,7 +298,7 @@ function getIrrigationRange(log: any): string {
 .log-main { display: flex; align-items: center; gap: 8px; }
 .log-status {
   padding: 2px 8px; border-radius: 6px;
-  font-size: calc(11px * var(--content-scale, 1)); font-weight: 600; flex-shrink: 0;
+  font-size: calc(12px * var(--content-scale, 1)); font-weight: 600; flex-shrink: 0;
 }
 .log-status.success { background: #e8f5e9; color: #2e7d32; }
 .log-status.fail { background: #ffebee; color: #c62828; }
@@ -313,7 +322,7 @@ function getIrrigationRange(log: any): string {
 
 .log-summary { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; padding-left: 4px; }
 .chip {
-  font-size: calc(11px * var(--content-scale, 1)); color: var(--text-secondary);
+  font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary);
   background: var(--bg-badge); padding: 2px 8px; border-radius: 6px; white-space: nowrap;
 }
 .chip.device { color: var(--accent); font-weight: 600; }

@@ -290,7 +290,7 @@ onMounted(loadAll)
 .farm-card-name { font-size: calc(14px * var(--content-scale, 1)); font-weight: 600; color: var(--text-primary); }
 .farm-card-meta { display: flex; gap: 8px; margin-top: 4px; align-items: center; flex-wrap: wrap; }
 .farm-username { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); }
-.farm-badge { font-size: calc(11px * var(--content-scale, 1)); background: var(--bg-badge, #f3f4f6); color: var(--text-muted); padding: 1px 7px; border-radius: 10px; }
+.farm-badge { font-size: calc(12px * var(--content-scale, 1)); background: var(--bg-badge, #f3f4f6); color: var(--text-muted); padding: 1px 7px; border-radius: 10px; }
 
 .farm-detail-panel {
   flex: 1; background: var(--bg-card); border-radius: 12px;
@@ -338,9 +338,9 @@ onMounted(loadAll)
 .dot-on { background: #22c55e; }
 .dot-off { background: #d1d5db; }
 .gw-item-name { font-weight: 600; color: var(--text-primary); }
-.gw-item-id { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-muted); font-family: monospace; flex: 1; }
+.gw-item-id { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); font-family: monospace; flex: 1; }
 .btn-gw-detach {
-  padding: 2px 8px; border-radius: 4px; font-size: calc(11px * var(--content-scale, 1)); cursor: pointer;
+  padding: 2px 8px; border-radius: 4px; font-size: calc(12px * var(--content-scale, 1)); cursor: pointer;
   border: 1px solid #fca5a5; color: #dc2626; background: transparent;
 }
 .btn-gw-detach:hover { background: #fef2f2; }

@@ -352,9 +352,9 @@ function fmt(d: string | null) {
 .events-table th, .events-table td {
   padding: 4px 0; text-align: left; border-bottom: 1px solid var(--border-color, #eee);
 }
-.events-table code { font-size: calc(11px * var(--content-scale, 1)); }
+.events-table code { font-size: calc(12px * var(--content-scale, 1)); }
 .badge-event {
-  padding: 2px 8px; border-radius: 8px; font-size: calc(11px * var(--content-scale, 1));
+  padding: 2px 8px; border-radius: 8px; font-size: calc(12px * var(--content-scale, 1));
   background: var(--bg-hover); color: var(--text-secondary, #555);
 }
 .badge-event.badge-danger { background: #ffebee; color: #c62828; }

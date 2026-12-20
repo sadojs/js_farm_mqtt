@@ -323,13 +323,13 @@ async function handleSubmit() {
 }
 
 .hint {
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   color: var(--text-secondary, #888);
 }
 
 .default-badge {
   display: inline-block;
-  font-size: calc(10px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 600;
   padding: 1px 6px;
   background: #e3f2fd;

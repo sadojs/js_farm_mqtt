@@ -166,6 +166,7 @@
                     :title="isRainSensor(device) ? '우적센서' : '측정기'"
                   />
                   <span :class="['status-dot', device.online ? 'online' : 'offline']"></span>
+                  <span v-if="!device.online" class="offline-tag">연결 끊김</span>
                   <template v-if="renamingDeviceId === device.id">
                     <input
                       v-model="renameDeviceValue"
@@ -268,6 +269,7 @@
                     title="개폐기"
                   />
                   <span :class="['status-dot', og.openDevice.online || og.closeDevice.online ? 'online' : 'offline']"></span>
+                  <span v-if="!og.openDevice.online && !og.closeDevice.online" class="offline-tag">연결 끊김</span>
                   <template v-if="renamingOpenerGroup === og.groupName">
                     <input
                       v-model="renameDeviceValue"
@@ -298,7 +300,7 @@
                     🔥 고온 강제열림
                   </span>
                   <button v-if="unconfirmedOpener(og)" type="button" class="unconfirmed-badge" @click.stop="resendOpener(og)"
-                    title="명령을 여러 번 보냈지만 장치가 응답하지 않았습니다. 눌러서 다시 보내기">⚠ 미반영</button>
+                    title="명령을 여러 번 보냈지만 장치가 응답하지 않았습니다. 눌러서 다시 보내기">⚠ 응답 없음 · 다시 보내기</button>
                   <span v-if="openerTimerOf(og)" class="timer-badge" @click.stop="cancelDeviceTimerFromCard(og.openDevice)" title="타이머 해제 → 자동제어 복귀">
                     <span class="timer-dot"></span>{{ openerTimerOf(og)!.direction === 'open' ? '열기' : '닫기' }} {{ formatCountdown(openerTimerOf(og)!.until) }}<span class="timer-x">✕</span>
                   </span>
@@ -336,6 +338,7 @@
                     title="관주"
                   />
                   <span :class="['status-dot', device.online ? 'online' : 'offline']"></span>
+                  <span v-if="!device.online" class="offline-tag">연결 끊김</span>
                   <template v-if="renamingDeviceId === device.id">
                     <input
                       v-model="renameDeviceValue"
@@ -399,6 +402,7 @@
                     :title="device.equipmentType ?? ''"
                   />
                   <span :class="['status-dot', device.online ? 'online' : 'offline']"></span>
+                  <span v-if="!device.online" class="offline-tag">연결 끊김</span>
                   <template v-if="renamingDeviceId === device.id">
                     <input
                       v-model="renameDeviceValue"
@@ -426,7 +430,7 @@
                     >✎</button>
                   </template>
                   <button v-if="unconfirmedOf(device.id)" type="button" class="unconfirmed-badge" @click.stop="resendDevice(device.id)"
-                    title="명령을 여러 번 보냈지만 장치가 응답하지 않았습니다. 눌러서 다시 보내기">⚠ 미반영</button>
+                    title="명령을 여러 번 보냈지만 장치가 응답하지 않았습니다. 눌러서 다시 보내기">⚠ 응답 없음 · 다시 보내기</button>
                   <span v-if="isActive(device.overrideUntil)" class="timer-badge" @click.stop="cancelDeviceTimerFromCard(device)" title="타이머 해제 → 자동제어 복귀">
                     <span class="timer-dot"></span>{{ formatCountdown(device.overrideUntil) }}<span class="timer-x">✕</span>
                   </span>
@@ -2084,7 +2088,7 @@ onBeforeUnmount(() => {
 
 .farm-owner-badge {
   display: inline-block;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 600;
   color: #6366f1;
   background: rgba(99, 102, 241, 0.1);
@@ -2176,7 +2180,7 @@ onBeforeUnmount(() => {
   border-radius: 999px;
   background: #2e7d32;
   color: #fff;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -2247,7 +2251,7 @@ onBeforeUnmount(() => {
   background: transparent;
   border: none;
   border-radius: 8px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 500;
   cursor: pointer;
   transition: background 0.15s;
@@ -2394,7 +2398,18 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
 }
 .status-dot.online { background: var(--toggle-on); }
-.status-dot.offline { background: var(--border-color); }
+.status-dot.offline { background: var(--danger); }
+/* 색 점만으로는 햇빛·색약에서 구분이 안 됨 → 글자로도 알린다 */
+.offline-tag {
+  /* 좁은 카드에서 이름을 밀어내지 않도록 자기 줄로 내려간다 */
+  flex-basis: 100%;
+  order: 99;
+  flex-shrink: 0;
+  font-size: calc(12px * var(--content-scale, 1));
+  font-weight: 700;
+  color: var(--danger);
+  white-space: nowrap;
+}
 
 .sub-card-name {
   flex: 1;
@@ -2447,14 +2462,15 @@ onBeforeUnmount(() => {
 /* 수동 우회 배지 — 자동제어 룰 의도와 다르게 수동 조작된 상태 표시 */
 .unconfirmed-badge {
   display: inline-flex; align-items: center; gap: 3px;
-  font-size: calc(11px * var(--content-scale, 1)); font-weight: 700;
-  padding: 2px 8px; border-radius: 6px; border: 1px solid var(--danger);
+  order: 98; max-width: 100%;
+  font-size: calc(13px * var(--content-scale, 1)); font-weight: 700;
+  min-height: 32px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--danger);
   background: var(--danger-bg); color: var(--danger);
   white-space: nowrap; cursor: pointer;
 }
 .manual-override-badge {
   display: inline-flex; align-items: center; gap: 3px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 6px;
@@ -2471,7 +2487,7 @@ onBeforeUnmount(() => {
 }
 .timer-badge {
   display: inline-flex; align-items: center; gap: 4px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 800;
   padding: 2px 6px 2px 7px;
   border-radius: 999px;
@@ -2485,7 +2501,7 @@ onBeforeUnmount(() => {
 }
 .hightemp-badge {
   display: inline-flex; align-items: center; gap: 4px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 800;
   padding: 2px 8px;
   border-radius: 999px;
@@ -2506,7 +2522,7 @@ onBeforeUnmount(() => {
   width: 15px; height: 15px; border-radius: 5px;
   background: #fff; border: 1px solid #06b6d4; color: #0e7490;
   display: inline-flex; align-items: center; justify-content: center;
-  font-size: calc(9px * var(--content-scale, 1)); margin-left: 1px;
+  font-size: calc(12px * var(--content-scale, 1)); margin-left: 1px;
 }
 
 .sub-card-sensor-chips {
@@ -2720,7 +2736,7 @@ input:checked + .toggle-slider-sm:before { transform: translateX(16px); }
   display: inline-block;
   padding: 2px 8px;
   border-radius: 6px;
-  font-size: calc(11px * var(--content-scale, 1));
+  font-size: calc(12px * var(--content-scale, 1));
   font-weight: 700;
   letter-spacing: 0.02em;
   flex-shrink: 0;
@@ -2787,7 +2803,7 @@ input:checked + .toggle-slider-sm:before { transform: translateX(16px); }
 }
 .btn-add-gw:hover { background: #bae6fd; }
 .gw-card { display: flex; flex-direction: column; gap: 6px; }
-.gw-card-meta { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-secondary); font-family: monospace; }
+.gw-card-meta { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary); font-family: monospace; }
 .gw-id-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
 .gw-empty-hint {
   display: flex; align-items: center; gap: 10px;
@@ -2820,7 +2836,7 @@ input:checked + .toggle-slider-sm:before { transform: translateX(16px); }
 .gw-pick-item:hover { background: var(--bg-hover); }
 .gw-pick-item.selected { border-color: #3b82f6; background: rgba(59,130,246,.05); }
 .gw-pick-name { flex: 1; font-size: calc(14px * var(--content-scale, 1)); font-weight: 600; }
-.gw-pick-id { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-secondary); font-family: monospace; }
+.gw-pick-id { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-secondary); font-family: monospace; }
 .status-dot-sm { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 .status-dot-sm.online { background: #22c55e; }
 .status-dot-sm.offline { background: #d1d5db; }
@@ -2851,7 +2867,7 @@ input:checked + .toggle-slider-sm:before { transform: translateX(16px); }
     position: absolute; top: -5px; right: -5px;
     min-width: 17px; height: 17px; padding: 0 4px;
     background: #ef6c00; color: #fff; border-radius: 9px;
-    font-size: calc(10px * var(--content-scale, 1)); font-weight: 800;
+    font-size: calc(12px * var(--content-scale, 1)); font-weight: 800;
     display: flex; align-items: center; justify-content: center;
   }
   .page-header .header-actions .badge-hidden .hz-text { display: none; }
@@ -2862,7 +2878,7 @@ input:checked + .toggle-slider-sm:before { transform: translateX(16px); }
      버튼 묶음은 유지. 버튼은 한 줄에 들어가도록 살짝 축소. */
   .group-header { align-items: center; gap: 6px; }
   .group-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .farm-owner-badge { font-size: calc(10px * var(--content-scale, 1)); padding: 1px 7px; margin-right: 5px; }
+  .farm-owner-badge { font-size: calc(12px * var(--content-scale, 1)); padding: 1px 7px; margin-right: 5px; }
   .group-header-actions {
     justify-content: flex-end;
     flex-wrap: nowrap;
@@ -2895,7 +2911,7 @@ input:checked + .toggle-slider-sm:before { transform: translateX(16px); }
     right: -4px;
     min-width: 16px; height: 16px;
     padding: 0 4px;
-    font-size: calc(10px * var(--content-scale, 1));
+    font-size: calc(12px * var(--content-scale, 1));
     border: 2px solid var(--bg-card, #fff);
   }
   .group-header-actions .device-count-badge {
@@ -2912,7 +2928,7 @@ input:checked + .toggle-slider-sm:before { transform: translateX(16px); }
     padding: 3px 9px;
     min-height: 0;
     line-height: 1.4;
-    font-size: calc(11px * var(--content-scale, 1));
+    font-size: calc(12px * var(--content-scale, 1));
     border-radius: 6px;
   }
   .type-tag { padding: 0 18px; line-height: 1.8; }
@@ -2930,7 +2946,7 @@ input:checked + .toggle-slider-sm:before { transform: translateX(16px); }
   .sub-card-top { margin-bottom: 4px; gap: 5px; row-gap: 4px; }
   .sub-card-control { padding: 3px 0; }
   .sub-card-sensor-chips { gap: 4px; }
-  .sensor-chip { padding: 2px 8px; font-size: calc(11px * var(--content-scale, 1)); }
+  .sensor-chip { padding: 2px 8px; font-size: calc(12px * var(--content-scale, 1)); }
   .reorder-hint { padding: 2px 0 0; }
   /* 2열은 카드 폭이 좁아 기존 글씨면 장치명이 잘림 → 3단계 기능은 유지(--content-scale 곱셈 그대로)하고
      2열 전용 기준 크기만 낮춰 이름이 읽히게 함. 3단계 확대/축소는 그대로 작동. */
@@ -2942,15 +2958,15 @@ input:checked + .toggle-slider-sm:before { transform: translateX(16px); }
     font-size: calc(12.5px * var(--content-scale, 1));
     min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .type-tag { font-size: calc(11px * var(--content-scale, 1)); padding: 2px 7px; }
+  .type-tag { font-size: calc(12px * var(--content-scale, 1)); padding: 2px 7px; }
   .sub-card-value.muted { font-size: calc(12px * var(--content-scale, 1)); }
   /* 좁은 2열 카드에서 손잡이 폭 축소 */
   .drag-grip { left: 4px; width: 14px; }
-  /* 컴팩트 토글(48×26 → 38×20) — 좁은 카드에서 라벨 공간 확보 */
-  .toggle-switch { width: 38px; height: 20px; }
-  .toggle-slider { border-radius: 20px; }
-  .toggle-slider:before { height: 16px; width: 16px; left: 2px; bottom: 2px; }
-  input:checked + .toggle-slider:before { transform: translateX(18px); }
+  /* 토글은 휴대폰에서도 48×26 유지(장갑 낀 손가락 기준) — 줄 높이도 44px 이상 */
+  .sub-card-control { min-height: 44px; }
+  /* 응답 없음 표시는 좁은 카드에서 줄바꿈 허용 */
+  /* 응답 없음 표시는 휴대폰에서 자기 줄로(이름을 줄이지 않게), 넓게 눌리도록 */
+  .unconfirmed-badge { flex-basis: 100%; justify-content: center; white-space: normal; word-break: keep-all; }
   /* 자동제어룰 행은 1열 유지 + 상하 여백만 컴팩트 */
   .rule-row.d2 { padding: 10px 12px; min-height: 40px; }
 }
@@ -3021,7 +3037,7 @@ input:checked + .toggle-slider-sm:before { transform: translateX(16px); }
 .rain-override-btn {
   display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%;
   margin-top: 6px; padding: 5px 8px; border-radius: 6px; cursor: pointer;
-  font-size: calc(11px * var(--content-scale, 1)); font-weight: 700; border: 1px solid; transition: filter 0.15s;
+  font-size: calc(12px * var(--content-scale, 1)); font-weight: 700; border: 1px solid; transition: filter 0.15s;
 }
 .rain-override-btn.is-on { background: #eff6ff; border-color: #bfdbfe; color: #2563eb; }
 .rain-override-btn.is-off { background: #fef3c7; border-color: #fde68a; color: #b45309; }

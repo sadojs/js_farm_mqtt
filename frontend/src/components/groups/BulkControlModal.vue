@@ -480,7 +480,7 @@ async function execute() {
   font-size: calc(12px * var(--content-scale, 1)); font-weight: 600; background: var(--bg-card); border: 1px solid #fcd34d;
   border-radius: 6px; padding: 3px 9px; color: var(--text-primary);
 }
-.confirm-rules-note { font-size: calc(11px * var(--content-scale, 1)); color: var(--text-muted); }
+.confirm-rules-note { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); }
 .confirm-rules-note b { color: var(--text-secondary); }
 #app.theme-dark .confirm-rules { border-color: rgba(245,158,11,0.4); }
 #app.theme-dark .confirm-rule-chip { border-color: rgba(245,158,11,0.5); }

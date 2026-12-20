@@ -255,7 +255,7 @@ function toggleWeekday(day: number) {
   padding: 3px 10px; cursor: pointer; align-self: flex-start;
 }
 .btn-add-slot:hover { color: var(--accent, #4caf50); border-color: var(--accent, #4caf50); }
-.slot-del { font-size: calc(11px * var(--content-scale, 1)); padding: 2px 4px; }
+.slot-del { font-size: calc(12px * var(--content-scale, 1)); padding: 2px 4px; }
 
 .sep { color: var(--text-muted); font-size: calc(14px * var(--content-scale, 1)); }
 .unit-label { font-size: calc(13px * var(--content-scale, 1)); color: #888; white-space: nowrap; }

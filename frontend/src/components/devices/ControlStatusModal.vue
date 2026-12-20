@@ -177,7 +177,7 @@ async function releaseManual() {
 .cs-ladder li.lose .st { color: var(--warning); }
 .cs-ladder li.idle { opacity: 0.75; }
 .cs-note { margin: 0; font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); line-height: 1.5; }
-.cs-time { margin: -4px 0 0; font-size: calc(11px * var(--content-scale, 1)); color: var(--text-muted); text-align: right; }
+.cs-time { margin: -4px 0 0; font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); text-align: right; }
 @media (max-width: 480px) {
   .cs-ladder li { grid-template-columns: 22px 1fr; }
   .cs-ladder .st { grid-column: 2; text-align: left; }

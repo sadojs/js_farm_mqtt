@@ -337,7 +337,7 @@ async function allOff() {
 .state-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 .dot-on { background: #22c55e; box-shadow: 0 0 6px #22c55e88; }
 .dot-off { background: var(--text-disabled, #d1d5db); }
-.state-label { font-size: calc(11px * var(--content-scale, 1)); font-weight: 600; color: var(--text-muted); }
+.state-label { font-size: calc(12px * var(--content-scale, 1)); font-weight: 600; color: var(--text-muted); }
 .pin-btns { display: flex; gap: 6px; margin-left: auto; flex-shrink: 0; }
 .btn-on, .btn-off {
   padding: 5px 14px; border-radius: 6px; border: none;

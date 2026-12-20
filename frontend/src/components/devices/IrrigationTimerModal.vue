@@ -209,7 +209,7 @@ watch(() => props.visible, (v) => { if (!v) channelSheetOpen.value = false })
 .ch-icon.nutrient { background: #e0f2f1; color: #00897b; }
 .ch-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .ch-label { font-size: calc(13.5px * var(--content-scale, 1)); font-weight: 700; color: var(--text-primary); }
-.ch-state { font-size: calc(11px * var(--content-scale, 1)); font-weight: 600; color: var(--text-muted); }
+.ch-state { font-size: calc(12px * var(--content-scale, 1)); font-weight: 600; color: var(--text-muted); }
 .ch-state.on { color: #0e7490; }
 
 .btn-timer-sm {
@@ -221,7 +221,7 @@ watch(() => props.visible, (v) => { if (!v) channelSheetOpen.value = false })
 
 .timer-badge {
   display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
-  font-size: calc(11.5px * var(--content-scale, 1)); font-weight: 800;
+  font-size: calc(12px * var(--content-scale, 1)); font-weight: 800;
   padding: 3px 6px 3px 8px; border-radius: 999px;
   background: #fff; color: #0e7490; border: 1px solid #67e8f9;
   white-space: nowrap; cursor: pointer; font-variant-numeric: tabular-nums;
@@ -231,6 +231,6 @@ watch(() => props.visible, (v) => { if (!v) channelSheetOpen.value = false })
 .timer-x {
   width: 16px; height: 16px; border-radius: 5px; background: #ecfeff;
   border: 1px solid #06b6d4; color: #0e7490;
-  display: inline-flex; align-items: center; justify-content: center; font-size: calc(9px * var(--content-scale, 1)); margin-left: 1px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: calc(12px * var(--content-scale, 1)); margin-left: 1px;
 }
 </style>

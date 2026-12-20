@@ -31,6 +31,8 @@
       {{ errorMessage }}
     </div>
 
+    <AttentionStrip v-if="!isEditMode" />
+
     <!-- 대시보드 편집 모드 -->
     <div v-if="isEditMode" class="dashboard-edit-panel">
       <h4>위젯 설정</h4>
@@ -112,6 +114,7 @@
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import { dashboardApi } from '../api/dashboard.api'
 import SummaryCards from '../components/dashboard/SummaryCards.vue'
+import AttentionStrip from '../components/dashboard/AttentionStrip.vue'
 import ZoneOverviewSplit from '../components/dashboard/ZoneOverviewSplit.vue'
 import DeviceStatusCards from '../components/dashboard/DeviceStatusCards.vue'
 import IrrigationHistoryWidget from '../components/dashboard/IrrigationHistoryWidget.vue'
