@@ -25,13 +25,13 @@
         <div v-for="op in openers" :key="op.id" class="zo-tile clickable" role="button" tabindex="0"
           @click="openStatus(op.id, op.name)" @keydown.enter="openStatus(op.id, op.name)">
           <span class="zo-cap">{{ op.name }}</span>
-          <b>{{ op.state }}</b>
+          <b :class="{ 'zo-off': op.offline }">{{ op.state }}</b>
           <span class="zo-hint">눌러서 제어 현황</span>
         </div>
         <div v-for="d in others" :key="d.id" class="zo-tile clickable" role="button" tabindex="0"
           @click="openStatus(d.id, d.name)" @keydown.enter="openStatus(d.id, d.name)">
           <span class="zo-cap">{{ d.name }}</span>
-          <b>{{ d.state }}</b>
+          <b :class="{ 'zo-off': d.offline }">{{ d.state }}</b>
           <span class="zo-hint">눌러서 제어 현황</span>
         </div>
       </div>
@@ -70,6 +70,7 @@ import { computed, ref, watch, onMounted } from 'vue'
 import { useGroupStore } from '../../stores/group.store'
 import { useDeviceStore } from '../../stores/device.store'
 import { useNotificationStore } from '../../stores/notification.store'
+import { useAutomationStore } from '../../stores/automation.store'
 import { envConfigApi, envAlertsApi, type ResolvedValue, type EnvAlertSettings } from '../../api/env-config.api'
 import ControlStatusModal from '../devices/ControlStatusModal.vue'
 import { ageLabel, isStale } from '../../utils/dataAge'
@@ -84,6 +85,7 @@ const ENV_KEYS = [
 const groupStore = useGroupStore()
 const deviceStore = useDeviceStore()
 const notificationStore = useNotificationStore()
+const automationStore = useAutomationStore()
 
 const zones = computed(() => groupStore.iotGroups)
 const selectedId = ref<string | null>(null)
@@ -112,33 +114,47 @@ watch(selectedId, async (id) => {
 
 const live = (id: string) => deviceStore.devices.find(d => d.id === id)
 
+const isOnline = (d: any) => (live(d.id) ?? d).online !== false
+
 const openers = computed(() => {
   const devs = zone.value?.devices ?? []
   const seen = new Set<string>()
-  const out: { id: string; name: string; state: string }[] = []
+  const out: { id: string; name: string; state: string; offline: boolean }[] = []
   for (const d of devs) {
     if (d.equipmentType !== 'opener_open' || seen.has(d.id)) continue
     seen.add(d.id)
     const close = devs.find(x => x.id === d.pairedDeviceId)
-    const o = live(d.id)?.switchState ?? d.switchState
-    const c = close ? (live(close.id)?.switchState ?? close.switchState) : false
+    const offline = !isOnline(d) && (!close || !isOnline(close))
+    const o = isOnline(d) && (live(d.id)?.switchState ?? d.switchState)
+    const c = close ? isOnline(close) && (live(close.id)?.switchState ?? close.switchState) : false
     out.push({
       id: d.id,
       name: (d as any).openerGroupName || d.name,
-      state: o ? '열림 동작 중' : c ? '닫힘 동작 중' : '멈춤',
+      offline,
+      state: offline ? '연결 끊김' : o ? '열림 동작 중' : c ? '닫힘 동작 중' : '멈춤',
     })
   }
   return out
 })
 
+// 관수 중 = 실제 관수가 진행 중이거나 구역 밸브(zone_*)가 열려 있을 때만.
+// (원격제어·B접점 채널은 평소에도 켜져 있을 수 있어 "관수 중"의 근거가 아니다. 연결이 끊기면 상태를 알 수 없음)
+function irrigationRunning(d: any): boolean {
+  if (automationStore.getDeviceIrrigationStatus(d.id)?.isRunning) return true
+  const l: any = live(d.id) ?? d
+  const mapping = deviceStore.getEffectiveMapping(l) as Record<string, string>
+  return Object.entries(mapping).some(([key, code]) => key.startsWith('zone_') && l.switchStates?.[code] === true)
+}
+
 const others = computed(() => (zone.value?.devices ?? [])
   .filter(d => d.equipmentType === 'fan' || d.equipmentType === 'irrigation')
   .map(d => {
     const l: any = live(d.id) ?? d
-    const on = d.equipmentType === 'irrigation'
-      ? Object.values(l.switchStates ?? {}).some(Boolean)
-      : !!l.switchState
-    return { id: d.id, name: d.name, state: d.equipmentType === 'irrigation' ? (on ? '관수 중' : '관수 대기') : (on ? '가동 중' : '정지') }
+    if (!isOnline(d)) return { id: d.id, name: d.name, state: '연결 끊김', offline: true }
+    if (d.equipmentType === 'irrigation') {
+      return { id: d.id, name: d.name, state: irrigationRunning(d) ? '관수 중' : '관수 대기', offline: false }
+    }
+    return { id: d.id, name: d.name, state: l.switchState ? '가동 중' : '정지', offline: false }
   }))
 
 const recent = computed(() => {
@@ -186,7 +202,8 @@ function openStatus(id: string, name: string) {
 .zo-tile.clickable { cursor: pointer; border: 1px solid transparent; }
 .zo-tile.clickable:hover, .zo-tile.clickable:focus-visible { border-color: var(--accent); outline: none; }
 .zo-tile.stale b { color: var(--text-muted); }
-.zo-tile.stale .zo-hint { color: var(--warning-text, #92400e); font-weight: 600; }
+.zo-tile.stale .zo-tile b.zo-off { color: var(--danger); }
+.zo-hint { color: var(--warning-text, #92400e); font-weight: 600; }
 .zo-hint { font-size: calc(12px * var(--content-scale, 1)); color: var(--text-muted); }
 .zo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .zo-box { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--bg-hover); min-width: 0; }

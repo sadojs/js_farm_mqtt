@@ -1,7 +1,7 @@
 <template>
   <nav v-if="isAuthenticated" class="bottom-tab-bar" aria-label="주요 메뉴">
     <router-link
-      v-for="tab in mainTabs"
+      v-for="tab in visibleTabs"
       :key="tab.path"
       :to="tab.path"
       class="tab-item"
@@ -61,6 +61,9 @@ const mainTabs: TabItem[] = [
   { path: '/groups', icon: '\uD83D\uDC65', label: '구역', ariaLabel: '구역 관리로 이동' },
   { path: '/gateways', icon: '🖥', label: '게이트웨이', ariaLabel: '게이트웨이 관리로 이동' },
 ]
+
+// 게이트웨이는 플랫폼 관리자만 (농장 관리자·사용자는 권한 없음)
+const visibleTabs = computed(() => mainTabs.filter((t) => t.path !== '/gateways' || isAdmin.value))
 
 function isActive(path: string) {
   return route.path === path || route.path.startsWith(path + '/')
